@@ -1,0 +1,11 @@
+{
+  "modo": "pasarela",
+  "pasarela_ip": "192.168.1.9",
+  "pasarela_puerto": 3000,
+  "robot_ip": "192.168.1.11",
+  "robot_puerto": 30001,
+  "carpeta_pki": "C:/Users/Jeanmpe/pki_cliente",
+  "ca": "C:/Users/Jeanmpe/pki_cliente/publico/ca.crt",
+  "certificado": "C:/Users/Jeanmpe/pki_cliente/cliente-a/cliente-a.crt",
+  "clave": "C:/Users/Jeanmpe/pki_cliente/cliente-a/cliente-a.key"
+}
