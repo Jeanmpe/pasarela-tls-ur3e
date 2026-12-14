@@ -1,0 +1,17 @@
+{
+  "escucha_ip": "10.172.18.145",
+  "escucha_puerto": 3000,
+  "destino_ip": "127.0.0.1",
+  "destino_puerto": 9000,
+  "certificado": "/home/jeanmpeubu/pki/pasarela/pasarela.crt",
+  "clave": "/home/jeanmpeubu/pki/pasarela/pasarela.key",
+  "ca": "/home/jeanmpeubu/pki/publico/ca.crt",
+  "autorizados": [
+    "cliente-a"
+  ],
+  "tiempo_handshake_s": 10,
+  "tiempo_conexion_destino_s": 5,
+  "max_clientes": 8,
+  "tiempo_sin_datos_destino_s": 0,
+  "registro": "pasarela.log"
+}
