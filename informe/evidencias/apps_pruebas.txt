@@ -1,0 +1,32 @@
+Pruebas de los menús y de los ejecutables (Pasarela.exe, Cliente.exe), 2026-12-11
+PKI desechable (SAN 127.0.0.1) + robot falso. Las respuestas del menú se dan por guion.
+
+1) Menús ejecutados como scripts (menu_pasarela.py / menu_cliente.py)
+   Pasarela: ver certificado ✔, cambiar autorizados, arrancar con contraseña, Ctrl+C → cierre ordenado.
+   Cliente:
+     · pasarela + ángulos; contraseña pedida UNA vez («Clave en memoria: sí» después)
+     · pasarela + visor 3D (PyBullet)
+     · medida de 3 peticiones por la pasarela: 3/3
+     · directo sin TLS
+     · cliente-b  → [La pasarela cerró la conexión tras el handshake]     pasarela: RECHAZADO: CN cliente-b no autorizado
+     · cliente-mal → [Certificado del cliente rechazado] UNSUPPORTED_CERTIFICATE   pasarela: unsuitable certificate purpose
+     · sin certificado → rechazado                                       pasarela: PEER_DID_NOT_RETURN_A_CERTIFICATE
+     · CA ajena → [Certificado de la pasarela no válido] self-signed…    pasarela: TLSV1_ALERT_UNKNOWN_CA
+
+2) Ejecutables en una carpeta aparte, con PATH = C:\Windows\System32;C:\Windows
+   («where python»: no se pudo encontrar ningún archivo)
+   Pasarela.exe: lee config y certificados relativos, «✔ la IP de escucha está en su SAN».
+   Cliente.exe:  «✔ El visor 3D funciona en este PC» (PyBullet + URDF del UR3e empaquetados)
+                 medida directa 3/3 · sin certificado → rechazado (TLSV13_ALERT_CERTIFICATE_REQUIRED)
+   Tamaños: Pasarela.exe 7.8 MB · Cliente.exe 65 MB · arranque del cliente ≈ 5 s
+
+3) Linux (WSL, python3 3.14, sin paquetes extra): menu_pasarela.py abre y marca ✔ el certificado.
+
+No probado automáticamente: escribir la contraseña DENTRO de los .exe (getpass lee del teclado
+de la consola; el mismo código se probó como script).
+
+4) Visor 3D en otros PC (corrección tras fallar en un segundo PC del laboratorio)
+   · Antes: si PyBullet no cargaba, el visor se desactivaba sin decir por qué.
+   · Ahora el menú muestra el motivo; si la ventana no abre, explica la causa y sigue sin visor.
+   · Nueva opción g: modo gráfico compatible (PyBullet con --opengl2).
+   Prueba de Cliente.exe sin Python: g → v → «✔ El visor 3D funciona en este PC» en modo compatible.

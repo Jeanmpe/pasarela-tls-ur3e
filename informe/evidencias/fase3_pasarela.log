@@ -1,0 +1,11 @@
+2026-12-11 11:12:27 | pasarela escuchando en 192.168.1.9:3000 → destino 127.0.0.1:9000 · autorizados: cliente-a
+2026-12-11 11:12:51 | 192.168.1.9:51979 | cliente-a | TLSv1.3 | TLS_AES_256_GCM_SHA384 | handshake correcto
+2026-12-11 11:12:51 | 192.168.1.9:51979 | cliente-a | TLSv1.3 | TLS_AES_256_GCM_SHA384 | CONECTADO al destino 127.0.0.1:9000
+2026-12-11 11:14:39 | 192.168.1.9:51979 | cliente-a | TLSv1.3 | TLS_AES_256_GCM_SHA384 | CERRADO: cliente-a cerró la conexión (cliente→destino 49 B, destino→cliente 49 B)
+2026-12-11 11:14:47 | 192.168.1.9:57935 | cliente-b | TLSv1.3 | TLS_AES_256_GCM_SHA384 | handshake correcto
+2026-12-11 11:14:47 | 192.168.1.9:57935 | cliente-b | TLSv1.3 | TLS_AES_256_GCM_SHA384 | RECHAZADO: CN cliente-b no autorizado
+2026-12-11 11:15:21 | 192.168.1.9:57975 | - | - | - | RECHAZADO en el handshake: unsuitable certificate purpose
+2026-12-11 11:15:37 | 192.168.1.9:57996 | cliente-a | TLSv1.3 | TLS_AES_256_GCM_SHA384 | handshake correcto
+2026-12-11 11:15:37 | 192.168.1.9:57996 | cliente-a | TLSv1.3 | TLS_AES_256_GCM_SHA384 | CONECTADO al destino 127.0.0.1:9000
+2026-12-11 11:20:24 | 192.168.1.9:57996 | cliente-a | TLSv1.3 | TLS_AES_256_GCM_SHA384 | CERRADO: cliente-a cerró la conexión (cliente→destino 17 B, destino→cliente 17 B)
+2026-12-11 11:20:30 | pasarela detenida (0 sesiones cerradas)

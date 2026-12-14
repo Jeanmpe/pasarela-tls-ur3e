@@ -1,0 +1,69 @@
+Fase 3 · Prueba de la pasarela con la PKI real (2026-12-11)
+Montaje: eco 127.0.0.1:9000 (WSL) · pasarela 192.168.1.9:3000 (WSL) · cliente s_client (Windows)
+
+======================== CLIENTE (PowerShell, Windows) ========================
+PS C:\Users\Jeanmpe\pki_cliente> & "C:\Program Files\Git\usr\bin\openssl.exe" s_client -connect 192.168.1.9:3000 -tls1_3 -CAfile publico/ca.crt -cert cliente-a/cliente-a.crt -key cliente-a/cliente-a.key -verify_ip 192.168.1.9 -quiet
+Enter pass phrase for cliente-a/cliente-a.key:
+Connecting to 192.168.1.9
+Can't use SSL_get_servername
+depth=1 CN=CA Robot Lab - estudiante 16
+verify return:1
+depth=0 CN=pasarela-ur3e
+verify return:1
+Hola robotito
+Hola robotito
+Funciona correctamente el eco?
+Funciona correctamente el eco?
+ECO
+ECO
+PS C:\Users\Jeanmpe\pki_cliente> & "C:\Program Files\Git\usr\bin\openssl.exe" s_client -connect 192.168.1.9:3000 -tls1_3 -CAfile publico/ca.crt -cert cliente-b/cliente-b.crt -key cliente-b/cliente-b.key -verify_ip 192.168.1.9 -quiet
+Enter pass phrase for cliente-b/cliente-b.key:
+Connecting to 192.168.1.9
+Can't use SSL_get_servername
+depth=1 CN=CA Robot Lab - estudiante 16
+verify return:1
+depth=0 CN=pasarela-ur3e
+verify return:1
+PS C:\Users\Jeanmpe\pki_cliente> & "C:\Program Files\Git\usr\bin\openssl.exe" s_client -connect 192.168.1.9:3000 -tls1_3 -CAfile publico/ca.crt -cert cliente-mal/cliente-mal.crt -key cliente-mal/cliente-mal.key -verify_ip 192.168.1.9 -quiet
+Enter pass phrase for cliente-mal/cliente-mal.key:
+Connecting to 192.168.1.9
+Can't use SSL_get_servername
+depth=1 CN=CA Robot Lab - estudiante 16
+verify return:1
+depth=0 CN=pasarela-ur3e
+verify return:1
+read:errno=113
+PS C:\Users\Jeanmpe\pki_cliente> & "C:\Program Files\Git\usr\bin\openssl.exe" s_client -connect 192.168.1.9:3000 -tls1_3 -CAfile publico/ca.crt -cert cliente-a/cliente-a.crt -key cliente-a/cliente-a.key -verify_ip 192.168.1.9 -quiet
+Enter pass phrase for cliente-a/cliente-a.key:
+Connecting to 192.168.1.9
+Can't use SSL_get_servername
+depth=1 CN=CA Robot Lab - estudiante 16
+verify return:1
+depth=0 CN=pasarela-ur3e
+verify return:1
+Esta si hace ECO
+Esta si hace ECO
+
+======================== PASARELA (Ubuntu/WSL) ========================
+jeanmpeubu@Jeanmpe:~$ cd /mnt/d/MUAECI/redes_de_comunicacion_industriales/proyectos/pactica_seguridad/fase3 && python3 pasarela.py config_pasarela.json
+Contraseña de /home/jeanmpeubu/pki/pasarela/pasarela.key:
+2026-12-11 11:12:27 | pasarela escuchando en 192.168.1.9:3000 → destino 127.0.0.1:9000 · autorizados: cliente-a
+2026-12-11 11:12:51 | 192.168.1.9:51979 | cliente-a | TLSv1.3 | TLS_AES_256_GCM_SHA384 | handshake correcto
+2026-12-11 11:12:51 | 192.168.1.9:51979 | cliente-a | TLSv1.3 | TLS_AES_256_GCM_SHA384 | CONECTADO al destino 127.0.0.1:9000
+2026-12-11 11:14:39 | 192.168.1.9:51979 | cliente-a | TLSv1.3 | TLS_AES_256_GCM_SHA384 | CERRADO: cliente-a cerró la conexión (cliente→destino 49 B, destino→cliente 49 B)
+2026-12-11 11:14:47 | 192.168.1.9:57935 | cliente-b | TLSv1.3 | TLS_AES_256_GCM_SHA384 | handshake correcto
+2026-12-11 11:14:47 | 192.168.1.9:57935 | cliente-b | TLSv1.3 | TLS_AES_256_GCM_SHA384 | RECHAZADO: CN cliente-b no autorizado
+2026-12-11 11:15:21 | 192.168.1.9:57975 | - | - | - | RECHAZADO en el handshake: unsuitable certificate purpose
+2026-12-11 11:15:37 | 192.168.1.9:57996 | cliente-a | TLSv1.3 | TLS_AES_256_GCM_SHA384 | handshake correcto
+2026-12-11 11:15:37 | 192.168.1.9:57996 | cliente-a | TLSv1.3 | TLS_AES_256_GCM_SHA384 | CONECTADO al destino 127.0.0.1:9000
+2026-12-11 11:20:24 | 192.168.1.9:57996 | cliente-a | TLSv1.3 | TLS_AES_256_GCM_SHA384 | CERRADO: cliente-a cerró la conexión (cliente→destino 17 B, destino→cliente 17 B)
+^C2026-12-11 11:20:30 | pasarela detenida (0 sesiones cerradas)
+
+======================== ECO (Ubuntu/WSL) ========================
+jeanmpeubu@Jeanmpe:~$ python3 /mnt/d/MUAECI/redes_de_comunicacion_industriales/proyectos/pactica_seguridad/fase3/eco.py
+eco escuchando en 127.0.0.1:9000 (Ctrl+C para parar)
+eco: conexión de 127.0.0.1:41807
+eco: 127.0.0.1:41807 desconectado
+eco: conexión de 127.0.0.1:38179
+eco: 127.0.0.1:38179 desconectado
+^Ceco detenido

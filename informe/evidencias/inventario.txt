@@ -1,0 +1,48 @@
+=== publico/ca.crt
+subject=CN=CA Robot Lab - estudiante 16
+issuer=CN=CA Robot Lab - estudiante 16
+serial=7E7C590981E13590159AA456FEDB8826D35E40B0
+notBefore=Dec 11 09:43:53 2026 GMT
+notAfter=Dec 10 09:43:53 2028 GMT
+sha256 Fingerprint=9E:91:E3:83:4E:64:B9:EE:29:9B:F2:27:7D:E2:6F:8B:BE:0B:72:96:47:CF:BD:0B:E5:C0:C5:A0:9B:81:FC:B0
+X509v3 Key Usage: critical
+    Certificate Sign, CRL Sign
+
+=== pasarela/pasarela.crt
+subject=CN=pasarela-ur3e
+issuer=CN=CA Robot Lab - estudiante 16
+serial=31B43B82AEAF460C513E5D5DDAEAC94D2108ECF8
+notBefore=Dec 11 09:44:28 2026 GMT
+notAfter=Dec 11 09:44:28 2027 GMT
+sha256 Fingerprint=48:03:B8:17:A7:28:05:80:64:64:FE:AD:8A:48:A8:57:CA:60:7B:8D:8A:0F:DF:44:11:19:90:CD:9B:45:BE:88
+X509v3 Key Usage: critical
+    Digital Signature
+X509v3 Extended Key Usage: 
+    TLS Web Server Authentication
+X509v3 Subject Alternative Name: 
+    IP Address:192.168.1.9
+
+=== cliente-a/cliente-a.crt
+subject=CN=cliente-a
+issuer=CN=CA Robot Lab - estudiante 16
+serial=31B43B82AEAF460C513E5D5DDAEAC94D2108ECF9
+notBefore=Dec 11 09:44:41 2026 GMT
+notAfter=Dec 11 09:44:41 2027 GMT
+sha256 Fingerprint=BD:B5:B1:90:93:D7:64:63:F8:91:4A:E5:9B:D0:55:31:88:F2:34:5A:7A:22:39:11:27:71:84:6D:77:18:79:37
+X509v3 Key Usage: critical
+    Digital Signature
+X509v3 Extended Key Usage: 
+    TLS Web Client Authentication
+
+=== cliente-b/cliente-b.crt
+subject=CN=cliente-b
+issuer=CN=CA Robot Lab - estudiante 16
+serial=31B43B82AEAF460C513E5D5DDAEAC94D2108ECFA
+notBefore=Dec 11 09:44:43 2026 GMT
+notAfter=Dec 11 09:44:43 2027 GMT
+sha256 Fingerprint=39:EC:61:BF:3B:31:0C:D7:F0:B1:7B:C3:96:54:73:C6:21:CD:DC:36:17:C3:BD:BB:31:7C:F8:43:DC:96:6D:29
+X509v3 Key Usage: critical
+    Digital Signature
+X509v3 Extended Key Usage: 
+    TLS Web Client Authentication
+

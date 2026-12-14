@@ -1,0 +1,135 @@
+Fase 5 · Salida del cliente (Windows, venv del visualizador) contra URSim 192.168.1.11 · 2026-12-11
+(las líneas de ángulos repetidas se resumen como «… N líneas iguales …»; el registro completo de la pasarela está en fase5_pasarela.log)
+
+===== 1a · python cliente_seguro.py --directo
+Conectando con 192.168.1.11:30001...
+Conectado DIRECTO (TCP en claro) a 192.168.1.11:30001 · TCP 19.0 ms
+[Robot] software 5.25.2.0
+q_actual (grados) -> [ J0:  -91.71° | J1:  -98.96° | J2: -126.22° | J3:  -46.29° | J4:   91.39° | J5:   -1.78° ]
+… 22 líneas iguales …
+q_actual (grados) -> [ J0:  -91.71° | J1:  -98.44° | J2: -125.91° | J3:  -47.13° | J4:   91.39° | J5:   -1.78° ]
+q_actual (grados) -> [ J0:  -91.71° | J1:  -92.78° | J2: -121.39° | J3:  -57.30° | J4:   91.39° | J5:   -1.78° ]
+q_actual (grados) -> [ J0:  -91.71° | J1:  -88.58° | J2: -115.78° | J3:  -67.11° | J4:   91.39° | J5:   -1.78° ]
+q_actual (grados) -> [ J0:  -91.71° | J1:  -85.39° | J2: -107.57° | J3:  -78.51° | J4:   91.39° | J5:   -1.78° ]
+q_actual (grados) -> [ J0:  -91.71° | J1:  -84.81° | J2: -104.77° | J3:  -81.89° | J4:   91.39° | J5:   -1.78° ]
+Cerrando (Ctrl+C)...
+
+===== 1b · python cliente_seguro.py   (vía pasarela)
+Conectando con 192.168.1.9:3000...
+Conectado a la PASARELA 192.168.1.9:3000
+  Versión TLS : TLSv1.3
+  Suite       : TLS_AES_256_GCM_SHA384
+  Pasarela    : commonName=pasarela-ur3e   (emisor: commonName=CA Robot Lab - estudiante 16)
+  SAN         : IP Address:192.168.1.9
+  Caduca      : Dec 11 09:44:28 2027 GMT
+  Tiempos     : TCP 9.6 ms + handshake TLS 13.5 ms
+Esperando la primera respuesta (en TLS 1.3 es aquí donde se sabe si la pasarela acepta tu certificado)...
+[Robot] software 5.25.2.0
+q_actual (grados) -> [ J0:  -91.71° | J1:  -84.81° | J2: -104.77° | J3:  -81.89° | J4:   91.39° | J5:   -1.78° ]   ← misma postura en que acabó el modo directo
+… 5 líneas iguales …
+q_actual (grados) -> [ J0:  -91.71° | J1:  -84.16° | J2:  -98.49° | J3:  -88.82° | J4:   91.39° | J5:   -1.78° ]
+q_actual (grados) -> [ J0:  -91.71° | J1:  -84.67° | J2:  -86.77° | J3: -100.03° | J4:   91.39° | J5:   -1.78° ]
+q_actual (grados) -> [ J0:  -91.71° | J1:  -86.03° | J2:  -78.07° | J3: -107.37° | J4:   91.39° | J5:   -1.78° ]
+… 22 líneas iguales …
+Cerrando (Ctrl+C)...
+
+===== 1c · python cliente_seguro.py --visor   (vía pasarela, con PyBullet)
+(mismos datos de sesión; el UR3e de PyBullet sigue los movimientos de PolyScope)
+[Robot] software 5.25.2.0
+q_actual (grados) -> [ J0:  -91.71° | J1:  -86.03° | J2:  -78.07° | J3: -107.37° | J4:   91.39° | J5:   -1.78° ]
+q_actual (grados) -> [ J0:  -91.71° | J1:  -89.36° | J2:  -64.21° | J3: -117.90° | J4:   91.39° | J5:   -1.78° ]
+q_actual (grados) -> [ J0:  -91.71° | J1: -117.29° | J2:    6.34° | J3: -160.53° | J4:   91.39° | J5:   -1.78° ]
+q_actual (grados) -> [ J0:  -91.71° | J1:  -99.19° | J2:    6.34° | J3: -160.53° | J4:   91.39° | J5:   -1.78° ]
+Cerrando (Ctrl+C)...
+
+===== 2 · python cliente_seguro.py --cert cliente-b
+Conectado a la PASARELA 192.168.1.9:3000 (TLSv1.3, TLS_AES_256_GCM_SHA384) ...
+Esperando la primera respuesta (en TLS 1.3 es aquí donde se sabe si la pasarela acepta tu certificado)...
+[La pasarela cerró la conexión tras el handshake] tu certificado es válido, pero no estás en la lista de autorizados o la pasarela no ha podido conectar con el robot. Mira su registro.
+
+===== 3 · python cliente_seguro.py --sin-cert
+[Prueba] Conectando SIN certificado de cliente
+Conectado a la PASARELA 192.168.1.9:3000 (TLSv1.3, TLS_AES_256_GCM_SHA384) ...
+Esperando la primera respuesta (en TLS 1.3 es aquí donde se sabe si la pasarela acepta tu certificado)...
+[Certificado del cliente rechazado por la pasarela] la pasarela respondió con la alerta «TLSV13_ALERT_CERTIFICATE_REQUIRED». Revisa que tu certificado esté firmado por la CA del laboratorio y tenga uso clientAuth.
+
+===== 4 · python cliente_seguro.py --cert cliente-mal
+Conectado a la PASARELA 192.168.1.9:3000 (TLSv1.3, TLS_AES_256_GCM_SHA384) ...
+Esperando la primera respuesta (en TLS 1.3 es aquí donde se sabe si la pasarela acepta tu certificado)...
+[Certificado del cliente rechazado por la pasarela] la pasarela respondió con la alerta «SSLV3_ALERT_UNSUPPORTED_CERTIFICATE». Revisa que tu certificado esté firmado por la CA del laboratorio y tenga uso clientAuth.
+
+===== 5 · python cliente_seguro.py  y se cierra PolyScope (primer intento, ANTES de la corrección)
+[Robot] software 5.25.2.0
+q_actual … (37 líneas)
+[Sin datos] no llega nada desde hace 3 s: ¿se ha caído la red o el robot?
+(la pasarela registró «cliente-a cerró la conexión»: el robot dejó de enviar sin cerrar TCP y la pasarela no lo detectó → se corrige con tiempo_sin_datos_destino_s)
+
+===== 6a · python ..\fase5\prueba_concurrencia.py (primer intento: el robot no estaba disponible)
+t=1..3s todos 0 msg/s → los 3 clientes: [Sin datos] …
+(la pasarela registró 4× «destino 192.168.1.11:30001 inalcanzable (No route to host)» a los 3 s, después de que los clientes se rindieran → se alarga la espera de la primera respuesta del cliente a 8 s)
+
+===== 7 · python cliente_seguro.py --ca publico/ca-otra.crt
+Conectando con 192.168.1.9:3000...
+[Certificado de la pasarela no válido] no está firmado por TU CA del laboratorio (self-signed certificate in certificate chain). ¿CA de otro estudiante?
+
+===== 8a · python cliente_seguro.py --directo --medir 20
+Conectado DIRECTO (TCP en claro) a 192.168.1.11:30001 · TCP 25.1 ms
+  1: 101.9   2: 20.0   3: 15.3   4: 21.8   5: 15.7   6: 8.1   7: 16.4   8: 19.4   9: 136.7  10: 45.2
+ 11:  12.2  12:  8.6  13: 30.1  14: 24.9  15: 22.7  16: 25.8  17: 127.9  18: 113.3  19: 28.4  20: 19.6
+Resultado: 20/20 respuestas · media 40.7 ms · mediana 22.3 ms · mín 8.1 · máx 136.7 ms
+
+===== 8b · python cliente_seguro.py --medir 20   (vía pasarela)
+Tiempos     : TCP 20.6 ms + handshake TLS 7.5 ms
+  1: 112.1   2: 26.4   3: 24.4   4: 28.8   5: 46.9   6: 32.6   7: 38.5   8: 20.4   9: 22.0  10: 19.0
+ 11:  62.3  12: 24.4  13: 54.9  14: 31.5  15: 133.5  16: 27.1  17: 32.3  18: 18.8  19: 20.3  20: 42.1
+Resultado: 20/20 respuestas · media 40.9 ms · mediana 30.2 ms · mín 18.8 · máx 133.5 ms
+
+===== 6b · python ..\fase5\prueba_concurrencia.py (robot disponible)
+conexión TCP muda abierta (no saluda)
+cliente BLOQUEADO conectado: no va a leer nada
+t=  1s  cliente 1:   0 msg/s  cliente 2:   0 msg/s  cliente 3:   0 msg/s
+t=  2s  cliente 1:  24 msg/s  cliente 2:  22 msg/s  cliente 3:  22 msg/s
+t=  3s … t= 20s  los tres clientes: 18 msg/s todos los segundos
+Resumen (mensajes por segundo):
+  cliente 1: media 18.3 · mínimo 18 · máximo 24
+  cliente 2: media 18.2 · mínimo 18 · máximo 22
+  cliente 3: media 18.2 · mínimo 18 · máximo 22
+
+===== LABORATORIO (2026-12-11 tarde) · pasarela 10.172.18.145 · URSim 10.172.18.152 · certificado renovado (SAN 10.172.18.145 + 192.168.1.9)
+--- python cliente_seguro.py --directo
+Conectado DIRECTO (TCP en claro) a 10.172.18.152:30001 · TCP 65.1 ms
+[Robot] software 5.25.2.0
+q_actual (grados) -> [ J0:  -91.71° | J1:  -98.96° | J2: -126.22° | J3:  -46.29° | J4:   91.39° | J5:   -1.78° ]   (×6)
+--- python cliente_seguro.py   (vía pasarela) + cable de la VM desconectado
+  Versión TLS : TLSv1.3
+  Suite       : TLS_AES_256_GCM_SHA384
+  Pasarela    : commonName=pasarela-ur3e   (emisor: commonName=CA Robot Lab - estudiante 16)
+  SAN         : IP Address:10.172.18.145, IP Address:192.168.1.9
+  Caduca      : Dec 11 13:48:10 2027 GMT
+  Tiempos     : TCP 20.8 ms + handshake TLS 25.7 ms
+[Robot] software 5.25.2.0
+q_actual … misma postura que en directo, luego se mueve J3 y J2 …
+[Sin datos] no llega nada desde hace 3 s: ¿se ha caído la red o el robot?
+Pasarela: CERRADO: cliente-a cerró la conexión (cliente→destino 0 B, destino→cliente 225233 B)
+→ El cliente (3 s) se rindió antes de que la pasarela (5 s) detectara el silencio del robot.
+  Corrección: pasarela 2 s, cliente 6 s, para que sea la pasarela quien detecte y avise.
+
+===== PRUEBA 5 · 3.er intento (pasarela 2 s, cliente 6 s) · laboratorio
+--- Pasarela
+2026-12-11 14:58:29 | pasarela escuchando en 10.172.18.145:3000 → destino 10.172.18.152:30001 · autorizados: cliente-a
+2026-12-11 14:58:55 | 10.172.18.145:54535 | cliente-a | TLSv1.3 | TLS_AES_256_GCM_SHA384 | CONECTADO al destino 10.172.18.152:30001
+2026-12-11 14:59:05 | 10.172.18.145:54535 | cliente-a | TLSv1.3 | TLS_AES_256_GCM_SHA384 | CERRADO: el destino no envía datos desde hace 2 s (¿robot caído?) (cliente→destino 0 B, destino→cliente 49594 B)
+2026-12-11 14:59:32 | 10.172.18.145:54578 | cliente-a | TLSv1.3 | TLS_AES_256_GCM_SHA384 | handshake correcto
+2026-12-11 14:59:37 | 10.172.18.145:54578 | cliente-a | TLSv1.3 | TLS_AES_256_GCM_SHA384 | CERRADO: destino 10.172.18.152:30001 inalcanzable (timed out)
+2026-12-11 14:59:52 | 10.172.18.145:62298 | cliente-a | TLSv1.3 | TLS_AES_256_GCM_SHA384 | CONECTADO al destino 10.172.18.152:30001
+^C2026-12-11 15:00:03 | 10.172.18.145:62298 | cliente-a | TLSv1.3 | TLS_AES_256_GCM_SHA384 | CERRADO: pasarela detenida (cliente→destino 0 B, destino→cliente 78918 B)
+2026-12-11 15:00:03 | pasarela detenida (1 sesiones cerradas)
+--- Cliente
+(a) cable de la VM desconectado con la sesión abierta:
+    q_actual … (7 líneas) …
+    [La pasarela cerró la conexión] el otro extremo terminó la sesión (¿robot desconectado o pasarela detenida?).
+(b) conectar con el cable aún desconectado:
+    [La pasarela cerró la conexión tras el handshake] tu certificado es válido, pero no estás en la lista de autorizados o la pasarela no ha podido conectar con el robot. Mira su registro.
+(c) cable reconectado y Ctrl+C en la pasarela con la sesión abierta:
+    q_actual … (11 líneas) …
+    [La pasarela cerró la conexión] el otro extremo terminó la sesión (¿robot desconectado o pasarela detenida?).

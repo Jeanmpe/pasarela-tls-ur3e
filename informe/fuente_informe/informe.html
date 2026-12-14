@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Pasarela TLS para el robot UR3e · Informe de entrega</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size: 10.3pt; line-height: 1.45; color: #1d232b; margin: 0; }
+  h1 { font-size: 22pt; margin: 0 0 4pt; color: #0f3d5e; }
+  h2 { font-size: 14pt; color: #0f3d5e; border-bottom: 2px solid #0f3d5e; padding-bottom: 2pt; margin: 18pt 0 8pt; break-after: avoid; }
+  h3 { font-size: 11.5pt; color: #174f78; margin: 12pt 0 5pt; break-after: avoid; }
+  p { margin: 0 0 6pt; }
+  ul, ol { margin: 0 0 6pt; padding-left: 18pt; }
+  li { margin-bottom: 2pt; }
+  code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 9pt; background: #eef2f6; padding: 0 2pt; border-radius: 2pt; }
+  pre { font-family: Consolas, monospace; font-size: 8.4pt; background: #f4f6f8; border: 1px solid #d5dce3; border-radius: 4pt; padding: 6pt 8pt; white-space: pre-wrap; margin: 0 0 8pt; break-inside: avoid; }
+  pre code { background: none; padding: 0; font-size: inherit; }
+  table { border-collapse: collapse; width: 100%; margin: 0 0 9pt; font-size: 9pt; break-inside: auto; }
+  th, td { border: 1px solid #c9d2dc; padding: 3pt 5pt; vertical-align: top; text-align: left; }
+  th { background: #e3ebf3; color: #0f3d5e; }
+  tr { break-inside: avoid; }
+  .portada { border-bottom: 3px solid #0f3d5e; padding-bottom: 8pt; margin-bottom: 10pt; }
+  .sub { font-size: 11.5pt; color: #45556a; margin: 0; }
+  .datos { margin-top: 8pt; font-size: 10pt; }
+  .datos td { border: none; padding: 1pt 10pt 1pt 0; }
+  .aviso { border: 2px solid #1b7f5a; background: #eaf7f1; border-radius: 6pt; padding: 8pt 11pt; margin: 8pt 0 10pt; break-inside: avoid; }
+  .aviso b.t { color: #1b7f5a; font-size: 11pt; display: block; margin-bottom: 3pt; }
+  .enlace { font-size: 12.5pt; font-weight: 600; color: #0f5fa6; word-break: break-all; }
+  .nota { border-left: 4px solid #2f7dbf; background: #f1f6fb; padding: 5pt 9pt; margin: 6pt 0 9pt; break-inside: avoid; }
+  .ok { color: #1b7f5a; font-weight: 700; }
+  .mono { font-family: Consolas, monospace; font-size: 8.4pt; word-break: break-all; }
+  figure { margin: 6pt 0 10pt; text-align: center; break-inside: avoid; }
+  figure img { max-width: 100%; border: 1px solid #c9d2dc; }
+  figcaption { font-size: 8.8pt; color: #45556a; margin-top: 3pt; }
+  svg text { font-family: "Segoe UI", Arial, sans-serif; }
+  .salto { break-before: page; }
+  .indice { columns: 2; font-size: 9.6pt; margin-bottom: 4pt; }
+  .indice li { break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<div class="portada">
+  <h1>Pasarela TLS para el robot UR3e</h1>
+  <p class="sub">Práctica de seguridad · Redes de Comunicación Industriales · MUAECI</p>
+  <table class="datos">
+    <tr><td><b>Autor</b></td><td>Jean Michael Pelayo García</td></tr>
+    <tr><td><b>Fecha</b></td><td>14 de diciembre de 2026</td></tr>
+    <tr><td><b>Demostración</b></td><td>Realizada en el laboratorio ante el profesor, con visto bueno</td></tr>
+  </table>
+</div>
+
+<div class="aviso">
+  <b class="t">Material completo en GitHub</b>
+  <p>La plataforma admite un único fichero de 50 MB como máximo, y la entrega completa no cabe: solo el ejecutable del cliente ocupa unos 65 MB, porque incluye PyBullet y el modelo 3D del UR3e. Por eso, y para practicar el uso de GitHub, este documento resume los entregables E1, E2 y E3, y todo el material está en un repositorio público:</p>
+  <p class="enlace"><a href="https://github.com/Jeanmpe/pasarela-tls-ur3e" style="color:inherit">https://github.com/Jeanmpe/pasarela-tls-ur3e</a></p>
+  <ul>
+    <li><b>Código fuente</b> de la pasarela y del cliente, ficheros de configuración de ejemplo y <code>README.md</code> con las instrucciones de ejecución (E3).</li>
+    <li><b>Certificados públicos</b> (<code>ca.crt</code> y los <code>.crt</code> de los equipos) en <code>informe/E1_certificados/</code>, scripts de OpenSSL en <code>fase1/</code> y evidencias de cada fase en <code>informe/evidencias/</code>.</li>
+    <li><b>Ejecutables de Windows</b> (<code>Pasarela.exe</code> y <code>Cliente.exe</code>, que funcionan sin tener Python instalado) en la sección <i>Releases</i>.</li>
+    <li>El repositorio <b>no contiene claves privadas, ficheros .p12 ni contraseñas</b>: un <code>.gitignore</code> lo impide.</li>
+  </ul>
+</div>
+
+<ol class="indice">
+  <li>Resumen de la solución</li>
+  <li>E1 · Registro de la PKI</li>
+  <li>E2 · Diseño de la pasarela</li>
+  <li>E3 · Código fuente</li>
+  <li>Pruebas de aceptación</li>
+  <li>Demostración y tramas capturadas</li>
+  <li>Herramientas utilizadas</li>
+</ol>
+
+<h2>1. Resumen de la solución</h2>
+<p>La interfaz primaria del UR3e (puerto 30001) transmite el estado del robot en claro y acepta conexiones de cualquiera. Sin modificar el robot, se ha puesto delante una <b>pasarela</b> en Python que solo acepta clientes que:</p>
+<ol>
+  <li>negocian <b>TLS 1.3</b>,</li>
+  <li>presentan un certificado firmado por la <b>CA propia del laboratorio</b> con uso <i>clientAuth</i>,</li>
+  <li>tienen un nombre (CN) incluido en la <b>lista de autorizados</b>.</li>
+</ol>
+<p>Solo entonces la pasarela abre su propia conexión TCP con el robot y copia los bytes en los dos sentidos, sin interpretarlos. El cliente, a su vez, comprueba que la pasarela tiene un certificado de la misma CA, con uso <i>serverAuth</i> y con su IP en la SAN.</p>
+
+<figure>
+<svg viewBox="0 0 900 230" width="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#45556a"/></marker></defs>
+  <rect x="330" y="4" width="240" height="66" rx="8" fill="#fff4e0" stroke="#c98a1b"/>
+  <text x="450" y="24" text-anchor="middle" font-size="13" font-weight="700">CA del laboratorio (WSL)</text>
+  <text x="450" y="43" text-anchor="middle" font-size="11">~/pki · ca.key cifrada, no sale del equipo</text>
+  <text x="450" y="61" text-anchor="middle" font-size="10" fill="#555">firma los certificados (fuera de línea)</text>
+  <path d="M390,70 L160,104" stroke="#999" stroke-dasharray="5 4" marker-end="url(#f)"/>
+  <path d="M450,70 L450,104" stroke="#999" stroke-dasharray="5 4" marker-end="url(#f)"/>
+  <rect x="20" y="106" width="250" height="96" rx="8" fill="#e8f1fb" stroke="#2f7dbf"/>
+  <text x="145" y="128" text-anchor="middle" font-size="13" font-weight="700">Cliente</text>
+  <text x="145" y="147" text-anchor="middle" font-size="11">Cliente.exe · menu_cliente.py</text>
+  <text x="145" y="163" text-anchor="middle" font-size="11">cliente-a.crt + clave cifrada</text>
+  <text x="145" y="179" text-anchor="middle" font-size="11">ca.crt · visor 3D PyBullet</text>
+  <text x="145" y="195" text-anchor="middle" font-size="10" fill="#555">cualquier PC de la red</text>
+  <rect x="325" y="106" width="250" height="96" rx="8" fill="#eaf7f1" stroke="#1b7f5a"/>
+  <text x="450" y="128" text-anchor="middle" font-size="13" font-weight="700">Pasarela</text>
+  <text x="450" y="147" text-anchor="middle" font-size="11">Pasarela.exe · pasarela.py</text>
+  <text x="450" y="163" text-anchor="middle" font-size="11">pasarela.crt + clave cifrada</text>
+  <text x="450" y="179" text-anchor="middle" font-size="11">ca.crt · autorizados · registro</text>
+  <text x="450" y="195" text-anchor="middle" font-size="10" fill="#555">10.172.18.161:3000</text>
+  <rect x="630" y="106" width="250" height="96" rx="8" fill="#f0f0f0" stroke="#888"/>
+  <text x="755" y="128" text-anchor="middle" font-size="13" font-weight="700">Robot</text>
+  <text x="755" y="147" text-anchor="middle" font-size="11">URSim e-Series 5.25.2 (VirtualBox,</text>
+  <text x="755" y="163" text-anchor="middle" font-size="11">adaptador puente) o UR3e real</text>
+  <text x="755" y="179" text-anchor="middle" font-size="11">sin modificar</text>
+  <text x="755" y="195" text-anchor="middle" font-size="10" fill="#555">10.172.18.152:30001</text>
+  <line x1="272" y1="150" x2="321" y2="150" stroke="#1b7f5a" stroke-width="4" marker-end="url(#f)"/>
+  <text x="297" y="142" text-anchor="middle" font-size="10" fill="#1b7f5a" font-weight="700">TLS 1.3</text>
+  <text x="297" y="168" text-anchor="middle" font-size="10" fill="#1b7f5a" font-weight="700">mTLS</text>
+  <line x1="577" y1="150" x2="626" y2="150" stroke="#b33" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#f)"/>
+  <text x="602" y="142" text-anchor="middle" font-size="10" fill="#b33" font-weight="700">TCP</text>
+  <text x="602" y="168" text-anchor="middle" font-size="10" fill="#b33" font-weight="700">en claro</text>
+  <text x="450" y="224" text-anchor="middle" font-size="10" fill="#555">IP de la demostración en el laboratorio. En casa: pasarela en 192.168.1.9 y URSim en 192.168.1.11.</text>
+</svg>
+<figcaption>Figura 1. Equipos, ficheros y tramos de red de la solución.</figcaption>
+</figure>
+
+<p><b>Montaje utilizado.</b></p>
+<ul>
+  <li><b>PKI:</b> creada con OpenSSL 3.5.5 en WSL2 (Ubuntu), dentro del portátil con Windows 11.</li>
+  <li><b>Pasarela y cliente:</b> funcionan en Windows y en Linux. En la demostración, la pasarela se ejecutó en el portátil y el cliente en otro PC del laboratorio (10.172.18.16).</li>
+  <li><b>Robot:</b> URSim en VirtualBox con adaptador puente.</li>
+  <li><b>Visor 3D:</b> el cliente reutiliza la decodificación de la interfaz primaria de la práctica de TCP/IP y el modelo 3D del UR3e en PyBullet.</li>
+</ul>
+
+<h2 class="salto">2. E1 · Registro de la PKI</h2>
+
+<h3>2.1 Certificados emitidos</h3>
+<p>Todas las claves son RSA de 2048 bits, cifradas (PKCS#8) y firmadas con SHA-256. La CA vale 730 días; los certificados de los equipos, 365 días.</p>
+<table>
+  <thead><tr><th>Titular (CN)</th><th>Emisor</th><th>N.º de serie</th><th>Validez (GMT)</th><th>Usos</th><th>SAN</th></tr></thead>
+  <tbody>
+    <tr><td><b>CA Robot Lab - estudiante 16</b></td><td>la propia CA (autofirmado)</td><td class="mono">7E7C5909 81E13590 159AA456 FEDB8826 D35E40B0</td><td>11/12/2026 – 10/12/2028</td><td>CA:TRUE (crítico) · keyCertSign, cRLSign</td><td>—</td></tr>
+    <tr><td><b>pasarela-ur3e</b></td><td>CA Robot Lab - estudiante 16</td><td class="mono">31B43B82 AEAF460C 513E5D5D DAEAC94D 2108ECFD</td><td>14/12/2026 – 14/12/2027</td><td>CA:FALSE · digitalSignature · <b>serverAuth</b></td><td>IP 10.172.18.161, 10.172.18.145, 192.168.1.9</td></tr>
+    <tr><td><b>cliente-a</b></td><td>CA Robot Lab - estudiante 16</td><td class="mono">31B43B82 AEAF460C 513E5D5D DAEAC94D 2108ECF9</td><td>11/12/2026 – 11/12/2027</td><td>CA:FALSE · digitalSignature · <b>clientAuth</b></td><td>—</td></tr>
+    <tr><td><b>cliente-b</b></td><td>CA Robot Lab - estudiante 16</td><td class="mono">31B43B82 AEAF460C 513E5D5D DAEAC94D 2108ECFA</td><td>11/12/2026 – 11/12/2027</td><td>CA:FALSE · digitalSignature · <b>clientAuth</b></td><td>—</td></tr>
+    <tr><td><b>cliente-mal</b> (prueba)<br><small>CN = cliente-a</small></td><td>CA Robot Lab - estudiante 16</td><td class="mono">31B43B82 AEAF460C 513E5D5D DAEAC94D 2108ECFB</td><td>11/12/2026 – 11/12/2027</td><td>CA:FALSE · digitalSignature · <b>serverAuth</b> (a propósito)</td><td>IP 192.168.1.9</td></tr>
+  </tbody>
+</table>
+<table>
+  <thead><tr><th>Titular</th><th>Huella SHA-256</th></tr></thead>
+  <tbody>
+    <tr><td>CA</td><td class="mono">9E:91:E3:83:4E:64:B9:EE:29:9B:F2:27:7D:E2:6F:8B:BE:0B:72:96:47:CF:BD:0B:E5:C0:C5:A0:9B:81:FC:B0</td></tr>
+    <tr><td>pasarela-ur3e</td><td class="mono">98:8B:48:10:A1:DA:42:B4:E6:7D:E3:5D:3C:1F:3E:17:BB:81:5C:B6:A7:82:B7:67:C7:A4:EB:EA:38:4F:4D:1D</td></tr>
+    <tr><td>cliente-a</td><td class="mono">BD:B5:B1:90:93:D7:64:63:F8:91:4A:E5:9B:D0:55:31:88:F2:34:5A:7A:22:39:11:27:71:84:6D:77:18:79:37</td></tr>
+    <tr><td>cliente-b</td><td class="mono">39:EC:61:BF:3B:31:0C:D7:F0:B1:7B:C3:96:54:73:C6:21:CD:DC:36:17:C3:BD:BB:31:7C:F8:43:DC:96:6D:29</td></tr>
+    <tr><td>cliente-mal</td><td class="mono">9B:15:B3:4E:19:EB:F7:53:0C:48:5E:13:D0:8D:C7:8B:43:6B:1A:4E:1A:D8:1C:AB:97:8D:B2:EC:CE:7D:41:6A</td></tr>
+  </tbody>
+</table>
+
+<div class="nota">
+  <p><b>Renovación del certificado de la pasarela.</b> Al cambiar de red (casa → laboratorio), la IP de la pasarela cambió y dejó de coincidir con la SAN. El certificado se volvió a firmar con <code>fase1/renovar_pasarela.sh</code>, que reutiliza la misma solicitud (<code>pasarela.csr</code>) y, por tanto, la misma clave. Solo cambian la SAN, el número de serie y las fechas. El certificado vigente es el de la serie <code>…ECFD</code>. Incluir varias IP en la SAN permite usar la pasarela en las dos redes.</p>
+  <p>Se creó además una <b>CA ajena</b> (<code>CN=CA Otro estudiante</code>, fichero <code>ca-otra.crt</code>) solo para la prueba de «CA de otro estudiante».</p>
+</div>
+
+<h3>2.2 Verificación y permisos de las claves</h3>
+<pre><code>$ openssl verify -CAfile publico/ca.crt pasarela/pasarela.crt cliente-a/cliente-a.crt cliente-b/cliente-b.crt
+pasarela/pasarela.crt: OK
+cliente-a/cliente-a.crt: OK
+cliente-b/cliente-b.crt: OK
+
+$ openssl verify -CAfile publico/ca-otra.crt pasarela/pasarela.crt      # con la CA ajena: falla, como se espera
+CN=pasarela-ur3e
+error 20 at 0 depth lookup: unable to get local issuer certificate
+error pasarela/pasarela.crt: verification failed
+
+$ stat -c "%A %n" ca-privado ca-privado/ca.key */*.key
+drwx------ ca-privado
+-rw------- ca-privado/ca.key
+-rw------- pasarela/pasarela.key
+-rw------- cliente-a/cliente-a.key
+-rw------- cliente-b/cliente-b.key
+-rw------- cliente-mal/cliente-mal.key</code></pre>
+<ul>
+  <li><b>Permisos.</b> Las claves tienen permisos 600 (solo el propietario puede leerlas y escribirlas) y la carpeta de la CA, 700. Por eso la PKI se guarda en el sistema de ficheros de Linux (<code>~/pki</code>) y no en una unidad de Windows, donde <code>chmod</code> no tiene efecto.</li>
+  <li><b>Comprobación de las claves.</b> <code>openssl pkey -in pasarela.key -noout</code> pide la contraseña, lo que demuestra que la clave está cifrada. El hash de la clave pública del certificado coincide con el de la clave privada, así que forman pareja.</li>
+</ul>
+
+<h3>2.3 Prueba de humo con <code>openssl s_server</code> / <code>s_client</code></h3>
+<pre><code>openssl s_server -accept 192.168.1.9:3000 -tls1_3 -cert pasarela/pasarela.crt -key pasarela/pasarela.key \
+                 -CAfile publico/ca.crt -Verify 1 -verify_return_error
+openssl s_client -connect 192.168.1.9:3000 -tls1_3 -cert cliente-a.crt -key cliente-a.key \
+                 -CAfile ca.crt -verify_ip 192.168.1.9 -verify_return_error</code></pre>
+<table>
+  <thead><tr><th>Caso</th><th>Resultado observado</th><th>¿Esperado?</th></tr></thead>
+  <tbody>
+    <tr><td>cliente-a correcto</td><td><code>Verify return code: 0 (ok)</code>, TLSv1.3, <code>TLS_AES_256_GCM_SHA384</code>, grupo <code>X25519MLKEM768</code>; mensajes en ambos sentidos</td><td class="ok">Sí</td></tr>
+    <tr><td>Sin certificado de cliente</td><td><code>tlsv13 alert certificate required</code> (alerta 116), que llega en la primera lectura</td><td class="ok">Sí</td></tr>
+    <tr><td>CA ajena en el cliente</td><td><code>verify error:num=19: self-signed certificate in certificate chain</code></td><td class="ok">Sí</td></tr>
+    <tr><td><code>-verify_ip 192.168.1.50</code> (IP equivocada)</td><td><code>verify error:num=64: IP address mismatch</code></td><td class="ok">Sí</td></tr>
+    <tr><td>Cliente con <code>-tls1_2</code></td><td><code>tlsv1 alert protocol version</code> (alerta 70): no llega a haber Server Hello</td><td class="ok">Sí</td></tr>
+  </tbody>
+</table>
+<p>Una observación importante para el cliente: en TLS 1.3 el servidor comprueba el certificado del cliente después de que el cliente haya dado el handshake por terminado. Por eso el rechazo del certificado del cliente no aparece al conectar, sino en la <b>primera lectura</b>.</p>
+
+<figure>
+  <img src="../evidencias/fase1_wireshark_prueba_humo.png" alt="Captura de Wireshark de la prueba de humo">
+  <figcaption>Figura 2. Captura de la prueba de humo (filtro <code>tcp.port == 3000</code>). En la conexión buena, después del Server Hello solo hay <i>Application Data</i>. En la de TLS 1.2, la respuesta es una alerta de 7 bytes, sin Server Hello.</figcaption>
+</figure>
+
+<h3>2.4 Opciones de OpenSSL utilizadas</h3>
+<table>
+  <thead><tr><th style="width:30%">Opción</th><th>Para qué sirve</th></tr></thead>
+  <tbody>
+    <tr><td><code>req -x509</code></td><td>En lugar de generar una solicitud, genera directamente un certificado <b>autofirmado</b>. Se usa solo para la CA, porque nadie por encima de ella la firma.</td></tr>
+    <tr><td><code>req -new</code></td><td>Genera una solicitud de certificado (CSR): contiene la clave pública y el nombre, y va firmada con la clave privada del solicitante para demostrar que la posee.</td></tr>
+    <tr><td><code>-newkey rsa:2048</code></td><td>Crea a la vez un par de claves RSA de 2048 bits. Como no se usa <code>-noenc</code>, la clave privada se guarda <b>cifrada</b> y OpenSSL pide una contraseña.</td></tr>
+    <tr><td><code>-keyout</code> / <code>-out</code></td><td>Fichero donde se guarda la clave privada / el certificado o la solicitud.</td></tr>
+    <tr><td><code>-subj "/CN=…"</code></td><td>Nombre del titular. Es el CN que la pasarela compara con la lista de autorizados.</td></tr>
+    <tr><td><code>-sha256</code></td><td>Algoritmo de resumen con el que se firma el certificado.</td></tr>
+    <tr><td><code>-days 730</code> / <code>365</code></td><td>Validez: 2 años para la CA y 1 año para los equipos. La CA dura más para no tener que volver a emitir todos los certificados.</td></tr>
+    <tr><td><code>-addext "basicConstraints=critical,CA:TRUE"</code></td><td>Marca el certificado como de una CA. <i>critical</i> obliga a rechazarlo si quien lo lee no entiende la extensión.</td></tr>
+    <tr><td><code>keyUsage=keyCertSign,cRLSign</code></td><td>La clave de la CA solo puede firmar certificados y listas de revocación.</td></tr>
+    <tr><td><code>x509 -req -in X.csr</code></td><td>La CA firma una solicitud y la convierte en certificado.</td></tr>
+    <tr><td><code>-CA ca.crt -CAkey ca.key</code></td><td>El certificado y la clave privada de la CA que firma. Aquí es cuando se pide la contraseña de la CA.</td></tr>
+    <tr><td><code>-CAserial ca.srl -CAcreateserial</code></td><td>Fichero con el contador de números de serie. Así cada certificado tiene un número de serie distinto.</td></tr>
+    <tr><td><code>-extfile pasarela.ext</code></td><td>Extensiones que impone la CA, no el solicitante: <code>CA:FALSE</code>, <code>keyUsage=digitalSignature</code>, <code>extendedKeyUsage=serverAuth</code> o <code>clientAuth</code> y <code>subjectAltName=IP:…</code>.</td></tr>
+    <tr><td><code>subjectAltName = IP:…</code></td><td>Las direcciones para las que vale el certificado del servidor. El cliente las compara con la IP a la que se conecta.</td></tr>
+    <tr><td><code>req -verify</code> · <code>verify -CAfile</code></td><td>Comprueban la firma de la solicitud, y que un certificado fue firmado por la CA indicada.</td></tr>
+    <tr><td><code>x509 -noout -subject -issuer -serial -dates -fingerprint -sha256 -ext …</code></td><td>Muestran los campos del certificado. Con ellos se ha rellenado la tabla 2.1.</td></tr>
+    <tr><td><code>pkey -pubout</code> · <code>x509 -pubkey</code></td><td>Extraen la clave pública de la clave privada y del certificado, para comprobar que forman pareja.</td></tr>
+    <tr><td><code>s_server -tls1_3 -Verify 1 -verify_return_error</code></td><td>Servidor de prueba que solo acepta TLS 1.3, <b>exige</b> certificado de cliente y corta si la verificación falla.</td></tr>
+    <tr><td><code>s_client -cert -key -CAfile -verify_ip</code></td><td>Cliente de prueba: presenta su certificado, confía solo en nuestra CA y comprueba la IP de la SAN.</td></tr>
+  </tbody>
+</table>
+
+<h2 class="salto">3. E2 · Diseño de la pasarela</h2>
+
+<h3>3.1 Conexiones</h3>
+<table>
+  <thead><tr><th>Tramo</th><th>Origen → destino</th><th>Protocolo</th><th>Quién lo abre</th></tr></thead>
+  <tbody>
+    <tr><td>C1</td><td>cliente → 10.172.18.161:3000</td><td>TLS 1.3, con certificado en los dos lados</td><td>el cliente</td></tr>
+    <tr><td>C2</td><td>pasarela → 10.172.18.152:30001 (configurable)</td><td>TCP en claro, igual que antes</td><td>la pasarela, <b>solo si</b> el cliente está autenticado y autorizado</td></tr>
+  </tbody>
+</table>
+<p>La pasarela escucha en una IP concreta, nunca en <code>0.0.0.0</code>. Todas las direcciones, puertos, rutas y tiempos están en un fichero JSON, sin contraseña. Pasar del servidor de eco de pruebas al robot, o de casa al laboratorio, es cambiar valores del JSON sin tocar el código.</p>
+
+<h3>3.2 Hilos</h3>
+<figure>
+<svg viewBox="0 0 900 250" width="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#45556a"/></marker></defs>
+  <rect x="20" y="20" width="230" height="80" rx="8" fill="#e8f1fb" stroke="#2f7dbf"/>
+  <text x="135" y="44" text-anchor="middle" font-size="13" font-weight="700">Hilo principal («portero»)</text>
+  <text x="135" y="63" text-anchor="middle" font-size="11">contexto TLS (una vez) · bind</text>
+  <text x="135" y="79" text-anchor="middle" font-size="11">accept() → un hilo por cliente</text>
+  <text x="135" y="94" text-anchor="middle" font-size="10" fill="#555">Ctrl+C: cierra todas las sesiones</text>
+  <line x1="252" y1="60" x2="318" y2="60" stroke="#45556a" stroke-width="2" marker-end="url(#g)"/>
+  <text x="285" y="52" text-anchor="middle" font-size="10">por cada</text>
+  <text x="285" y="76" text-anchor="middle" font-size="10">accept</text>
+  <rect x="320" y="10" width="260" height="120" rx="8" fill="#eaf7f1" stroke="#1b7f5a"/>
+  <text x="450" y="32" text-anchor="middle" font-size="13" font-weight="700">Hilo de sesión («encargado»)</text>
+  <text x="450" y="52" text-anchor="middle" font-size="11">1 · handshake TLS (máx. 10 s)</text>
+  <text x="450" y="69" text-anchor="middle" font-size="11">2 · registra CN, versión y suite; ¿CN autorizado?</text>
+  <text x="450" y="86" text-anchor="middle" font-size="11">3 · conecta con el robot (máx. 5 s)</text>
+  <text x="450" y="103" text-anchor="middle" font-size="11">4 · lanza las dos cintas y espera</text>
+  <text x="450" y="120" text-anchor="middle" font-size="11">5 · único que cierra, en orden fijo</text>
+  <line x1="410" y1="132" x2="250" y2="168" stroke="#45556a" stroke-width="2" marker-end="url(#g)"/>
+  <line x1="490" y1="132" x2="650" y2="168" stroke="#45556a" stroke-width="2" marker-end="url(#g)"/>
+  <rect x="80" y="170" width="300" height="66" rx="8" fill="#fff4e0" stroke="#c98a1b"/>
+  <text x="230" y="193" text-anchor="middle" font-size="13" font-weight="700">Cinta cliente → robot</text>
+  <text x="230" y="212" text-anchor="middle" font-size="11">tls.recv() → robot.sendall()</text>
+  <text x="230" y="228" text-anchor="middle" font-size="10" fill="#555">termina con 0 bytes, close_notify o error</text>
+  <rect x="520" y="170" width="300" height="66" rx="8" fill="#fff4e0" stroke="#c98a1b"/>
+  <text x="670" y="193" text-anchor="middle" font-size="13" font-weight="700">Cinta robot → cliente</text>
+  <text x="670" y="212" text-anchor="middle" font-size="11">robot.recv() → tls.sendall()</text>
+  <text x="670" y="228" text-anchor="middle" font-size="10" fill="#555">termina con 0 bytes, error o 2 s de silencio</text>
+  <text x="450" y="206" text-anchor="middle" font-size="11" font-weight="700" fill="#174f78">turno_tls</text>
+  <text x="450" y="221" text-anchor="middle" font-size="10" fill="#174f78">(un Lock por sesión)</text>
+</svg>
+<figcaption>Figura 3. Hilos de la pasarela. Con 4 clientes hay 1 + 4 × 3 = 13 hilos, y cada cliente tiene los suyos.</figcaption>
+</figure>
+<table>
+  <thead><tr><th>Hilo</th><th>Cuántos</th><th>Qué hace</th><th>Cuándo termina</th></tr></thead>
+  <tbody>
+    <tr><td>Principal</td><td>1</td><td>Crea el contexto TLS: pide la contraseña con <code>getpass</code> y descifra la clave en memoria. Escucha y, por cada conexión aceptada, crea un hilo de sesión. No hace el handshake él mismo, para que un cliente lento no bloquee la entrada.</td><td>Al pulsar Ctrl+C: deja de aceptar, cierra todas las sesiones y espera a sus hilos.</td></tr>
+    <tr><td>Sesión</td><td>1 por cliente</td><td>Hace el handshake con un tiempo máximo y registra IP, CN, versión y suite. Comprueba la lista de autorizados y conecta con el robot. Después lanza las dos cintas y espera.</td><td>Cuando acaban las cintas, o antes si falla el handshake, la autorización o la conexión con el robot.</td></tr>
+    <tr><td>Cinta cliente → robot</td><td>1 por cliente autorizado</td><td>Copia bytes del canal TLS al robot sin mirarlos.</td><td>Cuando el cliente cierra (0 bytes o <code>close_notify</code>) o hay un error.</td></tr>
+    <tr><td>Cinta robot → cliente</td><td>1 por cliente autorizado</td><td>Copia bytes del robot al canal TLS.</td><td>Cuando el robot cierra, hay un error o pasan 2 s sin datos.</td></tr>
+  </tbody>
+</table>
+
+<h3>3.3 Justificación de las decisiones</h3>
+<ul>
+  <li><b>Dos cintas por cliente.</b> <code>recv()</code> se bloquea hasta que llegan datos, y un solo hilo no puede esperar a la vez al cliente y al robot. Además, el robot envía su estado sin que se lo pidan, unas 10 veces por segundo.</li>
+  <li><b>Handshake en el hilo de sesión.</b> Un cliente que se conecta y no habla solo bloquea su propio hilo, durante 10 s como máximo, y no la entrada de la pasarela.</li>
+  <li><b>Turno sobre la conexión TLS.</b> Un objeto <code>SSLSocket</code> no admite que dos hilos lo usen a la vez. En las pruebas con 4 clientes enviando 2 MB, la conexión se corrompía (<code>bad record mac</code>). La solución combina tres cosas:
+    <ul>
+      <li>un <code>Lock</code> (<code>turno_tls</code>) por sesión, para que solo haya una operación TLS a la vez;</li>
+      <li>el socket TLS en modo no bloqueante;</li>
+      <li>la espera de datos con <code>select()</code>, fuera del turno, para que ningún hilo se quede esperando con el turno cogido.</li>
+    </ul></li>
+  <li><b>Detector de silencio (2 s).</b> Al cerrar PolyScope o desconectar la red de la máquina virtual, el robot deja de enviar datos sin cerrar el TCP. Como emite unas 10 veces por segundo, 2 s sin datos indican que se ha caído.</li>
+  <li><b>Tiempos escalonados en el cliente:</b> 8 s para la primera respuesta y 6 s sin datos después. Son mayores que los de la pasarela (5 s para conectar con el robot y 2 s de silencio). Así la pasarela siempre detecta antes el problema, y el cliente recibe un cierre ordenado y puede explicar la causa en lugar de rendirse antes.</li>
+  <li><b>Autenticación y autorización separadas.</b> El certificado demuestra <i>quién</i> es el cliente, y la lista decide <i>si puede pasar</i>. <code>cliente-b</code> se autentica correctamente, pero no está autorizado.</li>
+  <li><b>Contexto TLS construido a mano.</b> No se usa <code>create_default_context()</code>, porque cargaría las CA del sistema. Se configura:
+    <ul>
+      <li><code>minimum_version = TLSv1_3</code>;</li>
+      <li><code>verify_mode = CERT_REQUIRED</code>;</li>
+      <li><code>load_verify_locations(ca.crt)</code>, solo con la CA del laboratorio.</li>
+    </ul></li>
+</ul>
+
+<h3>3.4 Qué se cierra en cada caso</h3>
+<p><b>Un solo camino de cierre.</b> Cada sesión tiene un <code>Event</code> (<code>fin</code>). La primera cinta que termina anota el motivo y lo activa, y solo el hilo de sesión cierra. Lo hace siempre en este orden:</p>
+<ol>
+  <li><code>shutdown</code> y <code>close</code> del socket del robot, lo que despierta a la cinta que esperaba datos;</li>
+  <li><code>join</code> de las dos cintas;</li>
+  <li><code>unwrap()</code>, que envía el <code>close_notify</code> al cliente;</li>
+  <li><code>close</code> del socket del cliente.</li>
+</ol>
+<table>
+  <thead><tr><th>Situación</th><th>Quién lo detecta</th><th>Qué se cierra</th><th>Línea del registro</th></tr></thead>
+  <tbody>
+    <tr><td>El cliente se va</td><td>Cinta cliente → robot (0 bytes)</td><td>C2 y después C1</td><td><code>CERRADO: cliente-a cerró la conexión</code></td></tr>
+    <tr><td>El robot se cae o cierra</td><td>Cinta robot → cliente (0 bytes, error o 2 s sin datos)</td><td>C2; <code>close_notify</code> y cierre de C1</td><td><code>CERRADO: el destino no envía datos desde hace 2 s</code></td></tr>
+    <tr><td>Cliente no autorizado (cliente-b)</td><td>Hilo de sesión, después del handshake</td><td><code>close_notify</code> y cierre de C1. <b>C2 no se abre</b></td><td><code>RECHAZADO: CN cliente-b no autorizado</code></td></tr>
+    <tr><td>Handshake fallido (sin certificado, CA ajena, uso serverAuth, TLS 1.2)</td><td>Hilo de sesión (<code>SSLError</code>)</td><td>Socket TCP de C1</td><td><code>RECHAZADO en el handshake: &lt;motivo&gt;</code></td></tr>
+    <tr><td>El cliente conecta y no habla</td><td>Hilo de sesión (10 s)</td><td>Socket TCP de C1</td><td><code>RECHAZADO: tiempo de handshake agotado</code></td></tr>
+    <tr><td>El robot no responde</td><td>Hilo de sesión (<code>connect</code>, 5 s)</td><td><code>close_notify</code> y C1</td><td><code>destino … inalcanzable</code></td></tr>
+    <tr><td>Ctrl+C en la pasarela</td><td>Hilo principal</td><td>Socket de escucha y todas las sesiones; <code>join</code> de los hilos</td><td><code>pasarela detenida (N sesiones cerradas)</code></td></tr>
+  </tbody>
+</table>
+
+<h2 class="salto">4. E3 · Código fuente</h2>
+<p>El código, los ficheros de configuración de ejemplo y el <code>README.md</code> con las instrucciones de ejecución están en el repositorio. Su estructura:</p>
+<table>
+  <thead><tr><th>Fichero</th><th>Contenido</th></tr></thead>
+  <tbody>
+    <tr><td><code>pasarela/pasarela.py</code></td><td>Núcleo de la pasarela: lectura y validación de la configuración, contexto TLS de servidor, clases <code>Sesion</code> (handshake, autorización, cintas, cierre) y <code>Pasarela</code> (escucha, sesiones, parada). Solo usa la biblioteca estándar de Python.</td></tr>
+    <tr><td><code>pasarela/menu_pasarela.py</code></td><td>Menú de consola. Su cabecera indica si la IP de escucha está en la SAN del certificado. Permite elegir IP, destino y autorizados, ver el certificado, arrancar y detener.</td></tr>
+    <tr><td><code>cliente/primaria.py</code></td><td>Cliente de la práctica de TCP/IP: decodifica la interfaz primaria (versión, ángulos J0–J5) y mueve el visor 3D.</td></tr>
+    <tr><td><code>cliente/cliente_seguro.py</code></td><td>Hereda del anterior y solo cambia el transporte:
+      <ul>
+        <li>crea el contexto TLS de cliente: solo TLS 1.3, solo la CA del laboratorio y <code>server_hostname</code> con la IP de la pasarela para comprobar la SAN;</li>
+        <li>muestra la versión, la suite y el certificado de la pasarela;</li>
+        <li>explica cada tipo de error con un mensaje propio;</li>
+        <li>mide tiempos y ofrece un modo directo para comparar.</li>
+      </ul></td></tr>
+    <tr><td><code>cliente/menu_cliente.py</code></td><td>Menú de consola:
+      <ul>
+        <li>conectar, con visor 3D o sin él;</li>
+        <li>medir tiempos y conectar en modo directo;</li>
+        <li>pruebas de aceptación automáticas;</li>
+        <li>cambio de IP y de certificado;</li>
+        <li>modo gráfico compatible (OpenGL 2) para PC sin aceleración 3D.</li>
+      </ul></td></tr>
+    <tr><td><code>cliente/prueba_concurrencia.py</code></td><td>Prueba con 4 clientes, uno de ellos bloqueado.</td></tr>
+    <tr><td><code>*/config_*.json</code></td><td>Configuración de ejemplo, sin contraseñas.</td></tr>
+    <tr><td><code>fase1/*.sh</code></td><td>Creación de la PKI y renovación del certificado de la pasarela.</td></tr>
+    <tr><td><code>empaquetado/construir.ps1</code></td><td>Genera <code>Pasarela.exe</code> y <code>Cliente.exe</code> con PyInstaller. El del cliente incluye PyBullet y el modelo del UR3e.</td></tr>
+  </tbody>
+</table>
+
+<h3>4.1 Tratamiento de la contraseña de las claves</h3>
+<ol>
+  <li><code>getpass.getpass()</code> lee la contraseña sin mostrarla en pantalla.</li>
+  <li><code>ctx.load_cert_chain(certificado, clave, password=contrasena)</code>: OpenSSL descifra la clave en memoria y comprueba que corresponde al certificado.</li>
+  <li><code>del contrasena</code>: la contraseña deja de estar referenciada en el programa.</li>
+</ol>
+<p>La clave descifrada solo vive dentro del objeto <code>SSLContext</code> mientras el programa está abierto. Ni la clave ni la contraseña viajan por la red ni se escriben en ningún fichero o registro.</p>
+
+<h3>4.2 Ejemplo de salida del cliente</h3>
+<pre><code>Conectado a la PASARELA 192.168.1.9:3000
+  Versión TLS : TLSv1.3
+  Suite       : TLS_AES_256_GCM_SHA384
+  Pasarela    : commonName=pasarela-ur3e   (emisor: commonName=CA Robot Lab - estudiante 16)
+  SAN         : IP Address:192.168.1.9
+  Caduca      : Dec 11 09:44:28 2027 GMT
+  Tiempos     : TCP 9.6 ms + handshake TLS 13.5 ms
+[Robot] software 5.25.2.0
+q_actual (grados) -> [ J0: -91.71° | J1: -84.81° | J2: -104.77° | J3: -81.89° | J4: 91.39° | J5: -1.78° ]</code></pre>
+
+<h2>5. Pruebas de aceptación</h2>
+<p>Las 8 pruebas se hicieron con URSim e-Series 5.25.2. Las salidas completas están en <code>informe/evidencias/fase5_cliente.txt</code> y <code>fase5_pasarela.log</code>.</p>
+<table>
+  <thead><tr><th>#</th><th>Prueba</th><th>Resultado</th><th></th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>Mismas operaciones, directo y por la pasarela</td><td>Mismos ángulos y misma versión (5.25.2.0) en los dos modos. El visor 3D sigue los movimientos de PolyScope.</td><td class="ok">OK</td></tr>
+    <tr><td>2</td><td>cliente-b</td><td>El handshake se completa y la conexión se cierra inmediatamente. Registro: <code>RECHAZADO: CN cliente-b no autorizado</code>.</td><td class="ok">OK</td></tr>
+    <tr><td>3</td><td>Sin certificado</td><td>La pasarela registra <code>PEER_DID_NOT_RETURN_A_CERTIFICATE</code>. El cliente recibe la alerta <code>CERTIFICATE_REQUIRED</code> en la primera lectura y la explica.</td><td class="ok">OK</td></tr>
+    <tr><td>4</td><td>cliente-mal (uso serverAuth)</td><td>Rechazado en el handshake: <code>unsuitable certificate purpose</code>.</td><td class="ok">OK</td></tr>
+    <tr><td>5</td><td>Robot caído con un cliente conectado</td><td><code>CERRADO: el destino no envía datos desde hace 2 s (¿robot caído?)</code>. El cliente informa del cierre.</td><td class="ok">OK</td></tr>
+    <tr><td>6</td><td>4 clientes, uno bloqueado</td><td>Los 3 clientes normales reciben 18 mensajes/s constantes durante 20 s. Una conexión TCP muda se corta a los 10 s.</td><td class="ok">OK</td></tr>
+    <tr><td>7</td><td>CA de otro estudiante</td><td>El cliente indica que el certificado no está firmado por su CA (<code>self-signed certificate in certificate chain</code>). La pasarela registra <code>TLSV1_ALERT_UNKNOWN_CA</code>.</td><td class="ok">OK</td></tr>
+    <tr><td>8</td><td>Diferencia de tiempo (20 peticiones URScript)</td><td>Mediana de 22,3 ms en directo y 30,2 ms por la pasarela: unos <b>8 ms</b> por petición. Abrir la conexión cuesta 7,5 ms más por el handshake.</td><td class="ok">OK</td></tr>
+  </tbody>
+</table>
+<p>En la prueba 8 se usa la mediana porque las dos series tienen picos de 100–130 ms, que vienen del propio URSim al lanzar cada programa. Los 8 ms de diferencia se deben al salto adicional por la pasarela y al cifrado. Para leer el estado del robot a 10 Hz es un coste despreciable.</p>
+
+<h2 class="salto">6. Demostración y tramas capturadas</h2>
+<p>La demostración se hizo en el laboratorio con la pasarela en el portátil (10.172.18.161), el cliente en otro PC (10.172.18.16) y el URSim en 10.172.18.152. Se mostró, con Wireshark capturando en el PC de la pasarela:</p>
+<ul>
+  <li><b>Arranque de la pasarela</b> con la contraseña de su clave.</li>
+  <li><b>Conexión de cliente-a:</b> el cliente muestra la versión de TLS, la suite y el certificado de la pasarela.</li>
+  <li><b>Mismas operaciones que en la práctica de TCP/IP</b> (ángulos y versión del robot, visor 3D), con el mismo resultado.</li>
+  <li><b>cliente-b:</b> el handshake funciona, pero la pasarela cierra la conexión, y su registro muestra el motivo.</li>
+  <li><b>Cliente sin certificado y cliente con la CA de otro estudiante:</b> el cliente muestra un mensaje que explica cada caso.</li>
+</ul>
+<p>En la captura se localizan:</p>
+<ul>
+  <li><b>Tramo cliente → pasarela</b> (<code>tcp.port == 3000</code>): el three-way handshake de TCP, el Client Hello y el Server Hello, TLS 1.3 con <code>TLS_AES_256_GCM_SHA384</code>, y después solo registros <i>Application Data</i>, ilegibles.</li>
+  <li><b>Tramo pasarela → robot</b> (<code>tcp.port == 30001</code>): los mismos mensajes del robot, en claro.</li>
+  <li><b>Cierres:</b> el corte de la conexión de cliente-b justo después del handshake, y el handshake fallido del cliente sin certificado.</li>
+</ul>
+<figure>
+  <img src="../evidencias/wireshark_cliente_remoto_tls.png" alt="Captura de Wireshark del tramo cliente-pasarela">
+  <figcaption>Figura 4. Tramo cliente → pasarela con el cliente en otro PC del laboratorio. Solo aparecen registros TLSv1.3 <i>Application Data</i> (el estado del robot cifrado, unas 10 veces por segundo) y los ACK de TCP sin datos (<code>Len=0</code>).</figcaption>
+</figure>
+
+<h2>7. Herramientas utilizadas</h2>
+<ul>
+  <li>Python 3 (<code>ssl</code>, <code>socket</code>, <code>threading</code>, <code>select</code>, <code>logging</code>), OpenSSL 3.5, WSL2 (Ubuntu).</li>
+  <li>URSim e-Series 5.25.2 en VirtualBox, PyBullet, PyInstaller, Wireshark, Git y GitHub.</li>
+  <li>Se usó el asistente de IA Claude (Anthropic) como apoyo en el desarrollo y en la redacción de la documentación.</li>
+</ul>
+
+</body>
+</html>
