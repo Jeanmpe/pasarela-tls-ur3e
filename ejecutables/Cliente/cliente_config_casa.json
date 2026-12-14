@@ -1,0 +1,11 @@
+{
+  "modo": "pasarela",
+  "pasarela_ip": "192.168.1.9",
+  "pasarela_puerto": 3000,
+  "robot_ip": "192.168.1.11",
+  "robot_puerto": 30001,
+  "carpeta_pki": "certificados",
+  "ca": "certificados/publico/ca.crt",
+  "certificado": "certificados/cliente-a/cliente-a.crt",
+  "clave": "certificados/cliente-a/cliente-a.key"
+}

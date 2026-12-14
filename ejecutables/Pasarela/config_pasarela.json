@@ -1,0 +1,17 @@
+{
+  "escucha_ip": "10.172.18.161",
+  "escucha_puerto": 3000,
+  "destino_ip": "10.172.18.152",
+  "destino_puerto": 30001,
+  "certificado": "certificados/pasarela.crt",
+  "clave": "certificados/pasarela.key",
+  "ca": "certificados/ca.crt",
+  "autorizados": [
+    "cliente-a"
+  ],
+  "tiempo_handshake_s": 10,
+  "tiempo_conexion_destino_s": 5,
+  "max_clientes": 8,
+  "tiempo_sin_datos_destino_s": 2,
+  "registro": "pasarela.log"
+}

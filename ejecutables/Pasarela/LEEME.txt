@@ -1,0 +1,25 @@
+PASARELA TLS · UR3e
+===================
+
+Doble clic en Pasarela.exe: se abre un menú en una consola. No hace falta tener Python instalado
+(Windows 10/11 de 64 bits).
+
+Carpeta portátil: copia la carpeta Pasarela entera al otro PC. Dentro debe haber:
+  Pasarela.exe
+  config_pasarela.json        (laboratorio)  · config_pasarela_casa.json (casa)
+  certificados\pasarela.crt   (público, ya está)
+  certificados\ca.crt         (público, ya está)
+  certificados\pasarela.key   (SECRETO, cifrado: lo copias tú; NO va en la entrega)
+
+En el menú:
+  1  Arrancar: pide la contraseña de pasarela.key (no se ve al escribir). Ctrl+C la detiene.
+  2  IP de escucha: elige la IP de ESE PC. Tiene que estar en la SAN del certificado (la
+     cabecera lo marca con ✔ o ✘). Si no está, renueva el certificado con
+     fase1/renovar_pasarela.sh en el PC de la CA y copia aquí el pasarela.crt nuevo.
+  3  IP del robot: URSim (la que muestra PolyScope) o robot real, puerto 30001.
+  7  Guardar, para que la próxima vez arranque igual.
+
+Cortafuegos: la primera vez Windows pregunta si Pasarela.exe puede aceptar conexiones:
+permítelo en redes privadas, o los clientes de otros PC no llegarán al puerto 3000.
+
+El registro de conexiones se guarda en pasarela.log, en esta carpeta.

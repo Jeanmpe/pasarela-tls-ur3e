@@ -1,0 +1,28 @@
+CLIENTE SEGURO · UR3e
+=====================
+
+Doble clic en Cliente.exe: se abre un menú en una consola. No hace falta tener Python
+instalado; PyBullet y el modelo 3D del UR3e van dentro del ejecutable (Windows 10/11, 64 bits).
+La primera vez tarda unos segundos en abrir (descomprime su contenido).
+
+Carpeta portátil: copia la carpeta Cliente entera al otro PC. Dentro debe haber:
+  Cliente.exe
+  cliente_config.json (laboratorio) · cliente_config_casa.json (casa)
+  certificados\publico\ca.crt, ca-otra.crt           (públicos, ya están)
+  certificados\cliente-a\cliente-a.crt  (+ cliente-b, cliente-mal: públicos, ya están)
+  certificados\cliente-a\cliente-a.key  (SECRETO, cifrado: lo copias tú; NO va en la entrega)
+  (y las .key de cliente-b y cliente-mal si vas a hacer las pruebas de aceptación)
+
+En el menú:
+  1  Conectar por la pasarela y ver los ángulos (Ctrl+C desconecta).
+  2  Lo mismo moviendo el UR3e en el visor 3D.
+  3  Medir tiempos (C10).      4/5  Directo al robot, sin TLS, para comparar.
+  6  Pruebas de aceptación: todas deben salir RECHAZADAS, en rojo y explicadas.
+  7  IP de la pasarela (la del PC donde corre Pasarela.exe) y del robot.
+  v  Probar el visor 3D sin robot: comprueba que este PC puede mostrarlo.
+  g  Modo gráfico compatible (OpenGL 2): úsalo si el visor no se abre o se ve mal en ese PC
+     (tarjetas antiguas, controlador genérico). Guárdalo con la opción 9.
+Si el visor no se puede abrir, el menú dice el motivo en rojo y la conexión sigue sin visor.
+
+La contraseña de tu clave se pide la primera vez que conectas y se recuerda mientras el
+programa siga abierto. Al salir (0) se olvida.
