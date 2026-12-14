@@ -1,0 +1,26 @@
+# ── Secretos: NUNCA al repositorio ─────────────────────────────
+*.key
+*.p12
+*.pfx
+*.csr
+*.srl
+ca-privado/
+
+# ── Ejecutables: se publican como «Release» en GitHub ──────────
+*.exe
+empaquetado/.venv/
+empaquetado/build/
+*.spec
+
+# ── Ficheros que genera el programa al usarlo ──────────────────
+*.log
+!informe/evidencias/*.log
+*_error.txt
+__pycache__/
+*.pyc
+
+# ── Material de la asignatura y de estudio personal ────────────
+Enunciado_practica_pasarela_TLS_UR3e.pdf
+Fundamentos_teoricos_TLS_certificados_PKI.pdf
+guia_practica_seguridad_tls.html
+ejecutables/**/*.png
