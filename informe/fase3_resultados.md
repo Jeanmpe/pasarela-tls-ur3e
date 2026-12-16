@@ -1,6 +1,6 @@
 # Fase 3 · Pasarela contra servidor de eco (parte del E3)
 
-Fecha: 2026-12-11 · Python 3.14 (WSL Ubuntu) · código en `fase3/` (hoy carpeta `pasarela/`)
+Python 3.14 (WSL Ubuntu) · código en `fase3/` (hoy carpeta `pasarela/`)
 
 ## Montaje
 `s_client` (Windows, cliente) ──TLS 1.3──▶ `pasarela.py` 192.168.1.9:3000 (WSL) ──TCP──▶ `eco.py` 127.0.0.1:9000 (WSL)

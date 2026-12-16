@@ -1,7 +1,7 @@
 # Pasarela TLS para el robot UR3e
 
 Práctica de seguridad · **Redes de Comunicación Industriales** (MUAECI)
-Autor: **Jean Michael Pelayo García** · diciembre de 2026
+Autor: **Jean Michael Pelayo García**
 
 El robot UR3e (o su simulador URSim) solo habla TCP en claro por su interfaz primaria (puerto 30001).
 Este proyecto pone delante una **pasarela** que exige **TLS 1.3 con autenticación mutua** (mTLS):

@@ -46,7 +46,6 @@
   <p class="sub">Práctica de seguridad · Redes de Comunicación Industriales · MUAECI</p>
   <table class="datos">
     <tr><td><b>Autor</b></td><td>Jean Michael Pelayo García</td></tr>
-    <tr><td><b>Fecha</b></td><td>16 de diciembre de 2026</td></tr>
     <tr><td><b>Demostración</b></td><td>Realizada en el laboratorio ante el profesor, con visto bueno</td></tr>
   </table>
 </div>
@@ -133,13 +132,13 @@
 <h3>2.1 Certificados emitidos</h3>
 <p>Todas las claves son RSA de 2048 bits, cifradas (PKCS#8) y firmadas con SHA-256. La CA vale 730 días; los certificados de los equipos, 365 días.</p>
 <table>
-  <thead><tr><th>Titular (CN)</th><th>Emisor</th><th>N.º de serie</th><th>Validez (GMT)</th><th>Usos</th><th>SAN</th></tr></thead>
+  <thead><tr><th>Titular (CN)</th><th>Emisor</th><th>N.º de serie</th><th>Validez</th><th>Usos</th><th>SAN</th></tr></thead>
   <tbody>
-    <tr><td><b>CA Robot Lab - estudiante 16</b></td><td>la propia CA (autofirmado)</td><td class="mono">7E7C5909 81E13590 159AA456 FEDB8826 D35E40B0</td><td>11/12/2026 – 10/12/2028</td><td>CA:TRUE (crítico) · keyCertSign, cRLSign</td><td>—</td></tr>
-    <tr><td><b>pasarela-ur3e</b></td><td>CA Robot Lab - estudiante 16</td><td class="mono">31B43B82 AEAF460C 513E5D5D DAEAC94D 2108ECFE</td><td>16/12/2026 – 16/12/2027</td><td>CA:FALSE · digitalSignature · <b>serverAuth</b></td><td>IP 10.172.18.200, 10.172.18.161, 10.172.18.145, 192.168.1.9</td></tr>
-    <tr><td><b>cliente-a</b></td><td>CA Robot Lab - estudiante 16</td><td class="mono">31B43B82 AEAF460C 513E5D5D DAEAC94D 2108ECF9</td><td>11/12/2026 – 11/12/2027</td><td>CA:FALSE · digitalSignature · <b>clientAuth</b></td><td>—</td></tr>
-    <tr><td><b>cliente-b</b></td><td>CA Robot Lab - estudiante 16</td><td class="mono">31B43B82 AEAF460C 513E5D5D DAEAC94D 2108ECFA</td><td>11/12/2026 – 11/12/2027</td><td>CA:FALSE · digitalSignature · <b>clientAuth</b></td><td>—</td></tr>
-    <tr><td><b>cliente-mal</b> (prueba)<br><small>CN = cliente-a</small></td><td>CA Robot Lab - estudiante 16</td><td class="mono">31B43B82 AEAF460C 513E5D5D DAEAC94D 2108ECFB</td><td>11/12/2026 – 11/12/2027</td><td>CA:FALSE · digitalSignature · <b>serverAuth</b> (a propósito)</td><td>IP 192.168.1.9</td></tr>
+    <tr><td><b>CA Robot Lab - estudiante 16</b></td><td>la propia CA (autofirmado)</td><td class="mono">7E7C5909 81E13590 159AA456 FEDB8826 D35E40B0</td><td>730 días (2 años)</td><td>CA:TRUE (crítico) · keyCertSign, cRLSign</td><td>—</td></tr>
+    <tr><td><b>pasarela-ur3e</b></td><td>CA Robot Lab - estudiante 16</td><td class="mono">31B43B82 AEAF460C 513E5D5D DAEAC94D 2108ECFE</td><td>365 días (1 año)</td><td>CA:FALSE · digitalSignature · <b>serverAuth</b></td><td>IP 10.172.18.200, 10.172.18.161, 10.172.18.145, 192.168.1.9</td></tr>
+    <tr><td><b>cliente-a</b></td><td>CA Robot Lab - estudiante 16</td><td class="mono">31B43B82 AEAF460C 513E5D5D DAEAC94D 2108ECF9</td><td>365 días (1 año)</td><td>CA:FALSE · digitalSignature · <b>clientAuth</b></td><td>—</td></tr>
+    <tr><td><b>cliente-b</b></td><td>CA Robot Lab - estudiante 16</td><td class="mono">31B43B82 AEAF460C 513E5D5D DAEAC94D 2108ECFA</td><td>365 días (1 año)</td><td>CA:FALSE · digitalSignature · <b>clientAuth</b></td><td>—</td></tr>
+    <tr><td><b>cliente-mal</b> (prueba)<br><small>CN = cliente-a</small></td><td>CA Robot Lab - estudiante 16</td><td class="mono">31B43B82 AEAF460C 513E5D5D DAEAC94D 2108ECFB</td><td>365 días (1 año)</td><td>CA:FALSE · digitalSignature · <b>serverAuth</b> (a propósito)</td><td>IP 192.168.1.9</td></tr>
   </tbody>
 </table>
 <table>
@@ -154,7 +153,7 @@
 </table>
 
 <div class="nota">
-  <p><b>Renovación del certificado de la pasarela.</b> Cada vez que la red asignó una IP distinta al PC de la pasarela (casa, y después dos veces en el laboratorio), esa IP dejó de coincidir con la SAN del certificado. El certificado se volvió a firmar con <code>fase1/renovar_pasarela.sh</code>, que reutiliza la misma solicitud (<code>pasarela.csr</code>) y, por tanto, la misma clave. Solo cambian la SAN, el número de serie y las fechas. El certificado vigente es el de la serie <code>…ECFE</code>. Se mantienen las IP anteriores en la SAN para no tener que volver a firmarlo si la red asigna de nuevo alguna de ellas.</p>
+  <p><b>Renovación del certificado de la pasarela.</b> Cada vez que la red asignó una IP distinta al PC de la pasarela (casa, y después dos veces en el laboratorio), esa IP dejó de coincidir con la SAN del certificado. El certificado se volvió a firmar con <code>fase1/renovar_pasarela.sh</code>, que reutiliza la misma solicitud (<code>pasarela.csr</code>) y, por tanto, la misma clave. Solo cambian la SAN, el número de serie y el periodo de validez. El certificado vigente es el de la serie <code>…ECFE</code>. Se mantienen las IP anteriores en la SAN para no tener que volver a firmarlo si la red asigna de nuevo alguna de ellas.</p>
   <p>Se creó además una <b>CA ajena</b> (<code>CN=CA Otro estudiante</code>, fichero <code>ca-otra.crt</code>) solo para la prueba de «CA de otro estudiante».</p>
 </div>
 
@@ -371,7 +370,6 @@ openssl s_client -connect 192.168.1.9:3000 -tls1_3 -cert cliente-a.crt -key clie
   Suite       : TLS_AES_256_GCM_SHA384
   Pasarela    : commonName=pasarela-ur3e   (emisor: commonName=CA Robot Lab - estudiante 16)
   SAN         : IP Address:192.168.1.9
-  Caduca      : Dec 11 09:44:28 2027 GMT
   Tiempos     : TCP 9.6 ms + handshake TLS 13.5 ms
 [Robot] software 5.25.2.0
 q_actual (grados) -> [ J0: -91.71° | J1: -84.81° | J2: -104.77° | J3: -81.89° | J4: 91.39° | J5: -1.78° ]</code></pre>
@@ -394,7 +392,7 @@ q_actual (grados) -> [ J0: -91.71° | J1: -84.81° | J2: -104.77° | J3: -81.89�
 <p>En la prueba 8 se usa la mediana porque las dos series tienen picos de 100–130 ms, que vienen del propio URSim al lanzar cada programa. Los 8 ms de diferencia se deben al salto adicional por la pasarela y al cifrado. Para leer el estado del robot a 10 Hz es un coste despreciable.</p>
 
 <h2 class="salto">6. Demostración y tramas capturadas</h2>
-<p>La demostración se hizo en el laboratorio el 16 de diciembre de 2026:</p>
+<p>La demostración se hizo en el laboratorio:</p>
 <ul>
   <li><b>Pasarela:</b> en el portátil (10.172.18.200).</li>
   <li><b>Cliente:</b> en otro PC del laboratorio (10.172.18.16).</li>

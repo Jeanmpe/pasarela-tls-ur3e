@@ -1,6 +1,6 @@
 # Fase 1 · PKI y prueba de humo (entregable E1)
 
-Fecha: 2026-12-11 · OpenSSL 3.5.5 (pasarela, WSL Ubuntu) / 3.5.9 (cliente, Windows)
+OpenSSL 3.5.5 (pasarela, WSL Ubuntu) / 3.5.9 (cliente, Windows)
 
 ## Montaje
 | Papel | Equipo | IP |

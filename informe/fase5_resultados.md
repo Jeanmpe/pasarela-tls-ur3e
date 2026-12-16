@@ -1,6 +1,6 @@
 # Fase 5 · Pasarela con el robot (URSim) · pruebas de aceptación
 
-Fecha: 2026-12-11. Robot: URSim e-Series 5.25.2 en una VM VirtualBox en modo puente, en 192.168.1.11:30001.
+Robot: URSim e-Series 5.25.2 en una VM VirtualBox en modo puente, en 192.168.1.11:30001.
 Único cambio respecto a la Fase 3: `destino_ip` y `destino_puerto` en `fase3/config_pasarela.json` (hoy `pasarela/config_pasarela.json`). No se tocó el código.
 
 | # | Prueba | Resultado | ¿OK? |

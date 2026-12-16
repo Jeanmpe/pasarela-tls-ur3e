@@ -88,9 +88,9 @@ Las sesiones abiertas se guardan en un conjunto protegido con otro `Lock`, para 
 Se registra con el módulo `logging`, que se puede usar desde varios hilos a la vez, en un fichero y por pantalla. Una línea por evento:
 
 ```
-2026-12-11 12:00:01 | 192.168.1.9:59491 | cliente-a | TLSv1.3 | TLS_AES_256_GCM_SHA384 | CONECTADO destino 192.168.1.11:30001
-2026-12-11 12:03:10 | 192.168.1.9:59491 | cliente-a | - | - | CERRADO: el cliente cerró la conexión (enviados 210 B, recibidos 1.4 MB)
-2026-12-11 12:04:00 | 192.168.1.9:60011 | cliente-b | TLSv1.3 | TLS_AES_256_GCM_SHA384 | RECHAZADO: CN no autorizado
+12:00:01 | 192.168.1.9:59491 | cliente-a | TLSv1.3 | TLS_AES_256_GCM_SHA384 | CONECTADO destino 192.168.1.11:30001
+12:03:10 | 192.168.1.9:59491 | cliente-a | - | - | CERRADO: el cliente cerró la conexión (enviados 210 B, recibidos 1.4 MB)
+12:04:00 | 192.168.1.9:60011 | cliente-b | TLSv1.3 | TLS_AES_256_GCM_SHA384 | RECHAZADO: CN no autorizado
 ```
 
 ## 6. Configuración (fichero JSON, sin contraseña)
