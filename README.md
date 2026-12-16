@@ -12,7 +12,7 @@ autorizados. El robot no se modifica.
  Cliente (cliente-a)          PASARELA                        Robot UR3e / URSim
  ───────────────────  TLS 1.3 ───────────────────  TCP     ────────────────────
  Cliente.exe        ─────────▶ Pasarela.exe       ───────▶  10.172.18.152:30001
- visor 3D PyBullet    cifrado  10.172.18.161:3000  en claro (sin cambios)
+ visor 3D PyBullet    cifrado  10.172.18.200:3000  en claro (sin cambios)
 ```
 
 📄 **Informe de entrega (E1, E2, E3, pruebas):** [`informe/Informe_pasarela_TLS_UR3e.pdf`](informe/Informe_pasarela_TLS_UR3e.pdf)
@@ -27,7 +27,7 @@ autorizados. El robot no se modifica.
 | [`cliente/`](cliente) | Cliente: `cliente_seguro.py` (TLS y diagnóstico de errores), `primaria.py` (decodificación de la interfaz primaria), `menu_cliente.py`, prueba de concurrencia |
 | [`ejecutables/`](ejecutables) | Configuración, instrucciones (`LEEME.txt`) y certificados **públicos** de las carpetas que se llevan a cada PC |
 | [`empaquetado/`](empaquetado) | `construir.ps1`: genera `Pasarela.exe` y `Cliente.exe` con PyInstaller |
-| [`informe/`](informe) | Informe en PDF, notas de cada fase, certificados del E1 y evidencias (registros, salidas, capturas de Wireshark) |
+| [`informe/`](informe) | Informe en PDF, notas de cada fase, certificados del E1 y evidencias (registros, salidas, capturas de Wireshark; la de la demostración es `evidencias/captura_demo_tls.pcapng`) |
 
 ## Ejecución
 
@@ -56,7 +56,7 @@ python3 cliente_seguro.py cliente_config.json [--visor] [--medir N] [--directo] 
 ### Crear la PKI (una vez, en Linux/WSL)
 ```bash
 bash fase1/crear_pki.sh                              # CA, pasarela, cliente-a, cliente-b, cliente-mal y CA ajena en ~/pki
-bash fase1/renovar_pasarela.sh 10.172.18.161 192.168.1.9   # si cambia la IP de la pasarela
+bash fase1/renovar_pasarela.sh 10.172.18.200 192.168.1.9   # si cambia la IP de la pasarela
 ```
 
 ## Configuración
@@ -65,7 +65,7 @@ Cada programa lee un JSON (ejemplo de la pasarela, [`ejecutables/Pasarela/config
 
 ```json
 {
-  "escucha_ip": "10.172.18.161",   "escucha_puerto": 3000,
+  "escucha_ip": "10.172.18.200",   "escucha_puerto": 3000,
   "destino_ip": "10.172.18.152",   "destino_puerto": 30001,
   "certificado": "certificados/pasarela.crt",
   "clave": "certificados/pasarela.key",

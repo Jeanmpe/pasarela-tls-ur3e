@@ -1,5 +1,5 @@
 {
-  "escucha_ip": "10.172.18.161",
+  "escucha_ip": "10.172.18.200",
   "escucha_puerto": 3000,
   "destino_ip": "10.172.18.152",
   "destino_puerto": 30001,

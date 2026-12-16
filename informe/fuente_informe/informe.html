@@ -46,7 +46,7 @@
   <p class="sub">Práctica de seguridad · Redes de Comunicación Industriales · MUAECI</p>
   <table class="datos">
     <tr><td><b>Autor</b></td><td>Jean Michael Pelayo García</td></tr>
-    <tr><td><b>Fecha</b></td><td>14 de diciembre de 2026</td></tr>
+    <tr><td><b>Fecha</b></td><td>16 de diciembre de 2026</td></tr>
     <tr><td><b>Demostración</b></td><td>Realizada en el laboratorio ante el profesor, con visto bueno</td></tr>
   </table>
 </div>
@@ -102,7 +102,7 @@
   <text x="450" y="147" text-anchor="middle" font-size="11">Pasarela.exe · pasarela.py</text>
   <text x="450" y="163" text-anchor="middle" font-size="11">pasarela.crt + clave cifrada</text>
   <text x="450" y="179" text-anchor="middle" font-size="11">ca.crt · autorizados · registro</text>
-  <text x="450" y="195" text-anchor="middle" font-size="10" fill="#555">10.172.18.161:3000</text>
+  <text x="450" y="195" text-anchor="middle" font-size="10" fill="#555">10.172.18.200:3000</text>
   <rect x="630" y="106" width="250" height="96" rx="8" fill="#f0f0f0" stroke="#888"/>
   <text x="755" y="128" text-anchor="middle" font-size="13" font-weight="700">Robot</text>
   <text x="755" y="147" text-anchor="middle" font-size="11">URSim e-Series 5.25.2 (VirtualBox,</text>
@@ -136,7 +136,7 @@
   <thead><tr><th>Titular (CN)</th><th>Emisor</th><th>N.º de serie</th><th>Validez (GMT)</th><th>Usos</th><th>SAN</th></tr></thead>
   <tbody>
     <tr><td><b>CA Robot Lab - estudiante 16</b></td><td>la propia CA (autofirmado)</td><td class="mono">7E7C5909 81E13590 159AA456 FEDB8826 D35E40B0</td><td>11/12/2026 – 10/12/2028</td><td>CA:TRUE (crítico) · keyCertSign, cRLSign</td><td>—</td></tr>
-    <tr><td><b>pasarela-ur3e</b></td><td>CA Robot Lab - estudiante 16</td><td class="mono">31B43B82 AEAF460C 513E5D5D DAEAC94D 2108ECFD</td><td>14/12/2026 – 14/12/2027</td><td>CA:FALSE · digitalSignature · <b>serverAuth</b></td><td>IP 10.172.18.161, 10.172.18.145, 192.168.1.9</td></tr>
+    <tr><td><b>pasarela-ur3e</b></td><td>CA Robot Lab - estudiante 16</td><td class="mono">31B43B82 AEAF460C 513E5D5D DAEAC94D 2108ECFE</td><td>16/12/2026 – 16/12/2027</td><td>CA:FALSE · digitalSignature · <b>serverAuth</b></td><td>IP 10.172.18.200, 10.172.18.161, 10.172.18.145, 192.168.1.9</td></tr>
     <tr><td><b>cliente-a</b></td><td>CA Robot Lab - estudiante 16</td><td class="mono">31B43B82 AEAF460C 513E5D5D DAEAC94D 2108ECF9</td><td>11/12/2026 – 11/12/2027</td><td>CA:FALSE · digitalSignature · <b>clientAuth</b></td><td>—</td></tr>
     <tr><td><b>cliente-b</b></td><td>CA Robot Lab - estudiante 16</td><td class="mono">31B43B82 AEAF460C 513E5D5D DAEAC94D 2108ECFA</td><td>11/12/2026 – 11/12/2027</td><td>CA:FALSE · digitalSignature · <b>clientAuth</b></td><td>—</td></tr>
     <tr><td><b>cliente-mal</b> (prueba)<br><small>CN = cliente-a</small></td><td>CA Robot Lab - estudiante 16</td><td class="mono">31B43B82 AEAF460C 513E5D5D DAEAC94D 2108ECFB</td><td>11/12/2026 – 11/12/2027</td><td>CA:FALSE · digitalSignature · <b>serverAuth</b> (a propósito)</td><td>IP 192.168.1.9</td></tr>
@@ -146,7 +146,7 @@
   <thead><tr><th>Titular</th><th>Huella SHA-256</th></tr></thead>
   <tbody>
     <tr><td>CA</td><td class="mono">9E:91:E3:83:4E:64:B9:EE:29:9B:F2:27:7D:E2:6F:8B:BE:0B:72:96:47:CF:BD:0B:E5:C0:C5:A0:9B:81:FC:B0</td></tr>
-    <tr><td>pasarela-ur3e</td><td class="mono">98:8B:48:10:A1:DA:42:B4:E6:7D:E3:5D:3C:1F:3E:17:BB:81:5C:B6:A7:82:B7:67:C7:A4:EB:EA:38:4F:4D:1D</td></tr>
+    <tr><td>pasarela-ur3e</td><td class="mono">B1:84:37:7D:74:0E:22:4E:7A:33:4F:60:CA:06:6E:0E:99:EB:1C:FB:40:2B:0C:41:89:BC:81:7F:4B:89:C0:0D</td></tr>
     <tr><td>cliente-a</td><td class="mono">BD:B5:B1:90:93:D7:64:63:F8:91:4A:E5:9B:D0:55:31:88:F2:34:5A:7A:22:39:11:27:71:84:6D:77:18:79:37</td></tr>
     <tr><td>cliente-b</td><td class="mono">39:EC:61:BF:3B:31:0C:D7:F0:B1:7B:C3:96:54:73:C6:21:CD:DC:36:17:C3:BD:BB:31:7C:F8:43:DC:96:6D:29</td></tr>
     <tr><td>cliente-mal</td><td class="mono">9B:15:B3:4E:19:EB:F7:53:0C:48:5E:13:D0:8D:C7:8B:43:6B:1A:4E:1A:D8:1C:AB:97:8D:B2:EC:CE:7D:41:6A</td></tr>
@@ -154,7 +154,7 @@
 </table>
 
 <div class="nota">
-  <p><b>Renovación del certificado de la pasarela.</b> Al cambiar de red (casa → laboratorio), la IP de la pasarela cambió y dejó de coincidir con la SAN. El certificado se volvió a firmar con <code>fase1/renovar_pasarela.sh</code>, que reutiliza la misma solicitud (<code>pasarela.csr</code>) y, por tanto, la misma clave. Solo cambian la SAN, el número de serie y las fechas. El certificado vigente es el de la serie <code>…ECFD</code>. Incluir varias IP en la SAN permite usar la pasarela en las dos redes.</p>
+  <p><b>Renovación del certificado de la pasarela.</b> Cada vez que la red asignó una IP distinta al PC de la pasarela (casa, y después dos veces en el laboratorio), esa IP dejó de coincidir con la SAN del certificado. El certificado se volvió a firmar con <code>fase1/renovar_pasarela.sh</code>, que reutiliza la misma solicitud (<code>pasarela.csr</code>) y, por tanto, la misma clave. Solo cambian la SAN, el número de serie y las fechas. El certificado vigente es el de la serie <code>…ECFE</code>. Se mantienen las IP anteriores en la SAN para no tener que volver a firmarlo si la red asigna de nuevo alguna de ellas.</p>
   <p>Se creó además una <b>CA ajena</b> (<code>CN=CA Otro estudiante</code>, fichero <code>ca-otra.crt</code>) solo para la prueba de «CA de otro estudiante».</p>
 </div>
 
@@ -235,7 +235,7 @@ openssl s_client -connect 192.168.1.9:3000 -tls1_3 -cert cliente-a.crt -key clie
 <table>
   <thead><tr><th>Tramo</th><th>Origen → destino</th><th>Protocolo</th><th>Quién lo abre</th></tr></thead>
   <tbody>
-    <tr><td>C1</td><td>cliente → 10.172.18.161:3000</td><td>TLS 1.3, con certificado en los dos lados</td><td>el cliente</td></tr>
+    <tr><td>C1</td><td>cliente → 10.172.18.200:3000</td><td>TLS 1.3, con certificado en los dos lados</td><td>el cliente</td></tr>
     <tr><td>C2</td><td>pasarela → 10.172.18.152:30001 (configurable)</td><td>TCP en claro, igual que antes</td><td>la pasarela, <b>solo si</b> el cliente está autenticado y autorizado</td></tr>
   </tbody>
 </table>
@@ -394,23 +394,54 @@ q_actual (grados) -> [ J0: -91.71° | J1: -84.81° | J2: -104.77° | J3: -81.89�
 <p>En la prueba 8 se usa la mediana porque las dos series tienen picos de 100–130 ms, que vienen del propio URSim al lanzar cada programa. Los 8 ms de diferencia se deben al salto adicional por la pasarela y al cifrado. Para leer el estado del robot a 10 Hz es un coste despreciable.</p>
 
 <h2 class="salto">6. Demostración y tramas capturadas</h2>
-<p>La demostración se hizo en el laboratorio con la pasarela en el portátil (10.172.18.161), el cliente en otro PC (10.172.18.16) y el URSim en 10.172.18.152. Se mostró, con Wireshark capturando en el PC de la pasarela:</p>
+<p>La demostración se hizo en el laboratorio el 16 de diciembre de 2026:</p>
 <ul>
+  <li><b>Pasarela:</b> en el portátil (10.172.18.200).</li>
+  <li><b>Cliente:</b> en otro PC del laboratorio (10.172.18.16).</li>
+  <li><b>Robot:</b> el URSim, en 10.172.18.152.</li>
+</ul>
+<p>Mientras se capturaba con Wireshark en el PC de la pasarela, se mostró:</p>
+<ol>
   <li><b>Arranque de la pasarela</b> con la contraseña de su clave.</li>
-  <li><b>Conexión de cliente-a:</b> el cliente muestra la versión de TLS, la suite y el certificado de la pasarela.</li>
-  <li><b>Mismas operaciones que en la práctica de TCP/IP</b> (ángulos y versión del robot, visor 3D), con el mismo resultado.</li>
-  <li><b>cliente-b:</b> el handshake funciona, pero la pasarela cierra la conexión, y su registro muestra el motivo.</li>
-  <li><b>Cliente sin certificado y cliente con la CA de otro estudiante:</b> el cliente muestra un mensaje que explica cada caso.</li>
-</ul>
-<p>En la captura se localizan:</p>
-<ul>
-  <li><b>Tramo cliente → pasarela</b> (<code>tcp.port == 3000</code>): el three-way handshake de TCP, el Client Hello y el Server Hello, TLS 1.3 con <code>TLS_AES_256_GCM_SHA384</code>, y después solo registros <i>Application Data</i>, ilegibles.</li>
-  <li><b>Tramo pasarela → robot</b> (<code>tcp.port == 30001</code>): los mismos mensajes del robot, en claro.</li>
-  <li><b>Cierres:</b> el corte de la conexión de cliente-b justo después del handshake, y el handshake fallido del cliente sin certificado.</li>
-</ul>
+  <li><b>Conexión de cliente-a:</b> el cliente muestra la versión de TLS, la suite y el certificado de la pasarela, y recibe la versión y los ángulos del robot. El visor 3D sigue los movimientos de PolyScope.</li>
+  <li><b>cliente-b:</b> el handshake funciona, pero la pasarela cierra la conexión y anota el motivo en su registro.</li>
+  <li><b>cliente-mal</b> (certificado con uso de servidor): rechazado durante el handshake.</li>
+</ol>
+<p>Los casos «sin certificado» y «CA de otro estudiante» están documentados en las pruebas de aceptación del apartado 5.</p>
+<p><b>Registro de la pasarela</b> durante la demostración:</p>
+<pre><code>10:53:17 | pasarela escuchando en 10.172.18.200:3000 → destino 10.172.18.152:30001 · autorizados: cliente-a
+10:53:24 | 10.172.18.16:54547 | cliente-a | TLSv1.3 | TLS_AES_256_GCM_SHA384 | handshake correcto
+10:53:24 | 10.172.18.16:54547 | cliente-a | TLSv1.3 | TLS_AES_256_GCM_SHA384 | CONECTADO al destino 10.172.18.152:30001
+10:53:40 | 10.172.18.16:54547 | cliente-a | ... | CERRADO: cliente-a cerró la conexión (cliente→destino 0 B, destino→cliente 117745 B)
+10:54:03 | 10.172.18.16:54686 | cliente-b | TLSv1.3 | TLS_AES_256_GCM_SHA384 | handshake correcto
+10:54:03 | 10.172.18.16:54686 | cliente-b | TLSv1.3 | TLS_AES_256_GCM_SHA384 | RECHAZADO: CN cliente-b no autorizado
+10:54:19 | 10.172.18.16:54688 | - | - | - | RECHAZADO en el handshake: unsuitable certificate purpose
+10:54:34 | pasarela detenida (0 sesiones cerradas)</code></pre>
+
+<h3>6.1 Análisis de la captura</h3>
+<p>La captura se tomó en la interfaz Ethernet del PC de la pasarela. En el repositorio está el fichero <code>informe/evidencias/captura_demo_tls.pcapng</code>, que contiene las 683 tramas de la práctica (<code>tcp.port == 3000</code>). Se ha separado del resto del tráfico de Internet del equipo, que ocupaba 330 MB. Los números de trama de la tabla son los de ese fichero.</p>
+<table>
+  <thead><tr><th>Tramas</th><th>Qué se ve</th><th>Interpretación</th></tr></thead>
+  <tbody>
+    <tr><td>1–3</td><td><code>SYN</code>, <code>SYN, ACK</code>, <code>ACK</code> entre 10.172.18.16:54547 y 10.172.18.200:3000</td><td>Conexión TCP de cliente-a (three-way handshake).</td></tr>
+    <tr><td>4</td><td><b>Client Hello</b> (1451 bytes)</td><td>El cliente propone TLS 1.3 y sus suites. Es el último mensaje que viaja completamente en claro.</td></tr>
+    <tr><td>5</td><td><b>Server Hello</b>, Change Cipher Spec, Application Data</td><td>La pasarela elige <code>supported_versions = 0x0304</code> (<b>TLS 1.3</b>) y la suite <code>0x1302</code> (<b>TLS_AES_256_GCM_SHA384</b>). A partir de aquí todo va cifrado, incluidos su certificado y su firma.</td></tr>
+    <tr><td>9–10</td><td>Change Cipher Spec + Application Data (615 bytes) del cliente</td><td>El certificado de cliente-a, su firma y el Finished, ya cifrados.</td></tr>
+    <tr><td>12–644</td><td>Solo <b>TLSv1.3 Application Data</b> de la pasarela al cliente, y ACK de TCP sin datos</td><td>El estado del robot, cifrado: 117 745 bytes en 16 s, unos 10 mensajes por segundo. En ningún momento se puede leer el contenido.</td></tr>
+    <tr><td>645–651</td><td>Dos registros de 24 bytes y <code>FIN</code> en los dos sentidos</td><td>Cierre ordenado: el cliente envía <code>close_notify</code> (Ctrl+C), la pasarela responde con el suyo y se cierra el TCP.</td></tr>
+    <tr><td>652–664</td><td>Nueva conexión (puerto 54686): TCP, Client Hello, Server Hello y certificado del cliente</td><td><b>cliente-b</b>: el handshake se completa, porque su certificado es válido.</td></tr>
+    <tr><td>665–670</td><td>La pasarela envía 1127 bytes, el cliente 24, y <code>FIN</code></td><td>La pasarela envía su <code>close_notify</code> 47 ms después del handshake: <b>no está autorizado</b>. No se transmiten datos del robot.</td></tr>
+    <tr><td>671–681</td><td>Nueva conexión (puerto 54688), mismo saludo</td><td><b>cliente-mal</b> presenta un certificado con uso <i>serverAuth</i>.</td></tr>
+    <tr><td>682–683</td><td>Alerta cifrada de 24 bytes y <code>RST</code> de la pasarela</td><td><b>Handshake fallido</b>: la pasarela rechaza el certificado (<code>unsuitable certificate purpose</code>) y corta sin llegar a abrir la sesión.</td></tr>
+  </tbody>
+</table>
+<div class="nota">
+  <p><b>Sobre el tramo pasarela → robot.</b> El URSim se ejecuta en una máquina virtual de VirtualBox dentro del mismo portátil que la pasarela, conectada en modo puente. El tráfico entre el equipo y su propia máquina virtual no sale al cable: VirtualBox lo entrega internamente. Por eso Wireshark, capturando en la interfaz Ethernet, no registra el puerto 30001.</p>
+  <p>La pasarela sí conectó con el robot y le reenvió el tráfico, como muestra su registro: <code>CONECTADO al destino 10.172.18.152:30001</code> y 117 745 bytes del robot hacia el cliente. Para capturar ese tramo habría que tener el robot en otro equipo, o activar la captura de la tarjeta de red de la máquina virtual en VirtualBox. En la demostración se acordó con el profesor que bastaba con mostrar el tramo TLS.</p>
+</div>
 <figure>
   <img src="../evidencias/wireshark_cliente_remoto_tls.png" alt="Captura de Wireshark del tramo cliente-pasarela">
-  <figcaption>Figura 4. Tramo cliente → pasarela con el cliente en otro PC del laboratorio. Solo aparecen registros TLSv1.3 <i>Application Data</i> (el estado del robot cifrado, unas 10 veces por segundo) y los ACK de TCP sin datos (<code>Len=0</code>).</figcaption>
+  <figcaption>Figura 4. Tramo cliente → pasarela con el cliente en otro PC del laboratorio. Solo aparecen registros TLSv1.3 <i>Application Data</i> (el estado del robot cifrado) y los ACK de TCP sin datos (<code>Len=0</code>).</figcaption>
 </figure>
 
 <h2>7. Herramientas utilizadas</h2>

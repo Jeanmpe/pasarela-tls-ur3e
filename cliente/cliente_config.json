@@ -1,6 +1,6 @@
 {
   "modo": "pasarela",
-  "pasarela_ip": "10.172.18.161",
+  "pasarela_ip": "10.172.18.200",
   "pasarela_puerto": 3000,
   "robot_ip": "10.172.18.152",
   "robot_puerto": 30001,
